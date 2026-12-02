@@ -1,63 +1,54 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>StarAI — Infinite Aura AI</title>
-<meta name="description" content="StarAI is a fast, single-file AI chat. One shared key, set by the admin — just open and chat." />
-<meta name="theme-color" content="#04050d" />
+<title>BANGERAI â€” Infinite Aura AI</title>
+<meta name="description" content="A simple single-file AI chat with an admin-configured API key." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
   :root {
-    --bg: #04050d;
-    --bg-2: #080b18;
+    --bg: #000005;
+    --bg-2: #030310;
     --panel: rgba(255,255,255,.035);
-    --panel-2: rgba(255,255,255,.07);
-    --border: rgba(120,190,255,.16);
-    --border-strong: rgba(120,190,255,.34);
-    --text: #f2f6ff;
-    --muted: #93a1c4;
-    --accent: #22e6ff;
-    --accent-2: #4f7cff;
-    --gold: #ffd35c;
-    --danger: #ff5c7a;
-    --radius: 18px;
-    --shadow: 0 24px 70px rgba(0,0,0,.55);
-    --font-display: 'Orbitron', sans-serif;
+    --panel-strong: rgba(255,255,255,.075);
+    --border: rgba(0,255,255,.16);
+    --text: #ffffff;
+    --muted: rgba(255,255,255,.58);
+    --accent: #00ffff;
+    --accent-2: #0088ff;
+    --gold: #ffd700;
+    --danger: #ff3366;
+    --radius: 12px;
+    --shadow: 0 18px 50px rgba(0,0,0,.6);
+    --font-display: 'Orbitron', monospace;
     --font-body: 'Rajdhani', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
+
   html, body { height: 100%; }
 
   body {
     margin: 0;
-    font-family: var(--font-body);
-    font-size: 16px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--text);
-    background:
-      radial-gradient(1000px 620px at 8% -12%, rgba(34,230,255,.11), transparent 62%),
-      radial-gradient(900px 620px at 100% 0%, rgba(79,124,255,.16), transparent 60%),
-      linear-gradient(160deg, var(--bg), var(--bg-2) 58%, #05060f);
-    background-attachment: fixed;
+    background: radial-gradient(850px 520px at 8% -12%, rgba(0,255,255,.16), transparent 60%), radial-gradient(760px 520px at 100% 0%, rgba(0,136,255,.18), transparent 58%), linear-gradient(160deg, var(--bg), var(--bg-2));
     -webkit-font-smoothing: antialiased;
   }
 
   button, input, textarea, select { font: inherit; }
   button { cursor: pointer; }
-  ::selection { background: rgba(34,230,255,.28); }
 
   .app {
-    max-width: 920px;
+    max-width: 880px;
     margin: 0 auto;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: 18px 16px 12px;
+    padding: 18px 16px 14px;
     gap: 14px;
   }
 
@@ -65,74 +56,57 @@
   .topbar {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 18px;
-    background: linear-gradient(180deg, rgba(13,17,34,.92), rgba(8,11,24,.72));
+    gap: 12px;
+    padding: 16px 22px;
+    background: linear-gradient(180deg, rgba(0,0,5,.86), rgba(0,0,5,.42));
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 44px rgba(34,230,255,.05), inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 32px rgba(0,255,255,.05);
   }
 
   .logo {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    font-size: 22px;
-    background: radial-gradient(circle at 30% 24%, #fff8d8, var(--gold) 46%, #ff9d2e 100%);
-    color: #1a1200;
-    box-shadow: 0 0 24px rgba(255,211,92,.42);
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 13px;
+    font-size: 21px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #000005;
+    box-shadow: 0 0 26px rgba(0,255,255,.45);
     flex: 0 0 auto;
   }
+  .brand h1 { font-family: var(--font-display); letter-spacing: 2px; text-shadow: 0 0 16px rgba(0,255,255,.55); }
 
   .brand { min-width: 0; flex: 1; }
-  .brand h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 18px;
-    letter-spacing: 3px;
-    background: linear-gradient(90deg, #ffffff, #9df7ff 46%, #7d9dff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); letter-spacing: .2px; }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: .2px; }
+  .brand p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
 
   .model-pill {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: #a9f4ff;
+    font-size: 11px;
+    color: var(--muted);
     border: 1px solid var(--border);
-    background: rgba(34,230,255,.06);
-    padding: 6px 10px;
+    background: rgba(0,0,0,.18);
+    padding: 5px 9px;
     border-radius: 999px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 200px;
+    max-width: 180px;
   }
 
   .icon-btn {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
     border-radius: 11px;
     border: 1px solid var(--border);
-    background: var(--panel-2);
+    background: var(--panel-strong);
     color: var(--text);
     font-size: 17px;
     line-height: 1;
-    transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    transition: .18s ease;
     flex: 0 0 auto;
   }
-  .icon-btn:hover {
-    background: rgba(34,230,255,.14);
-    border-color: var(--border-strong);
-    transform: translateY(-1px);
-  }
+  .icon-btn:hover { background: rgba(124,140,255,.22); transform: translateY(-1px); }
   .icon-btn:active { transform: translateY(0); }
 
   /* ---------- Chat area ---------- */
@@ -141,7 +115,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
@@ -150,358 +124,226 @@
 
   .messages {
     flex: 1;
-    min-height: 260px;
+    min-height: 240px;
     overflow-y: auto;
-    padding: 24px 20px;
+    padding: 22px 18px;
     scroll-behavior: smooth;
   }
   .messages::-webkit-scrollbar { width: 8px; }
-  .messages::-webkit-scrollbar-track { background: transparent; }
-  .messages::-webkit-scrollbar-thumb { background: rgba(140,170,230,.22); border-radius: 8px; }
-  .messages::-webkit-scrollbar-thumb:hover { background: rgba(140,170,230,.36); }
+  .messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; }
 
   .empty {
     height: 100%;
-    min-height: 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 14px;
     color: var(--muted);
   }
-  .empty .spark {
-    font-size: 38px;
-    filter: drop-shadow(0 0 18px rgba(255,211,92,.55));
-  }
-  .empty h2 {
-    margin: 0;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 21px;
-    letter-spacing: 2px;
-  }
-  .empty p { margin: 0; font-size: 13.5px; max-width: 430px; line-height: 1.6; }
+  .empty .spark { font-size: 40px; }
+  .empty h2 { margin: 0; color: var(--text); font-size: 20px; }
+  .empty p { margin: 0; font-size: 13px; max-width: 420px; line-height: 1.6; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
   .chip {
     border: 1px solid var(--border);
-    background: rgba(255,255,255,.04);
+    background: rgba(255,255,255,.05);
     color: var(--text);
     border-radius: 999px;
-    padding: 8px 13px;
-    font-size: 12.5px;
+    padding: 8px 12px;
+    font-size: 12px;
     transition: .18s ease;
   }
-  .chip:hover {
-    background: rgba(34,230,255,.1);
-    border-color: rgba(34,230,255,.4);
-    transform: translateY(-1px);
-  }
+  .chip:hover { background: rgba(124,140,255,.2); border-color: rgba(124,140,255,.5); }
 
-  .msg {
-    display: flex;
-    gap: 10px;
-    margin: 0 0 18px;
-    align-items: flex-start;
-    animation: rise .22s ease both;
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .msg { display: flex; gap: 10px; margin: 0 0 16px; align-items: flex-start; }
   .msg.user { flex-direction: row-reverse; }
 
   .avatar {
     flex: 0 0 auto;
-    width: 30px;
-    height: 30px;
+    width: 30px; height: 30px;
     border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 10px;
-    font-weight: 700;
-    background: rgba(255,255,255,.08);
+    display: grid; place-items: center;
+    font-size: 10px; font-weight: 700;
+    background: rgba(255,255,255,.1);
     color: var(--muted);
     border: 1px solid var(--border);
   }
   .msg.assistant .avatar {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #04121a;
-    border-color: transparent;
+    color: #fff; border-color: transparent;
   }
 
   .bubble {
     max-width: min(78%, 660px);
-    background: rgba(255,255,255,.055);
+    background: rgba(255,255,255,.06);
     border: 1px solid var(--border);
-    padding: 11px 15px 10px;
-    border-radius: 16px 16px 16px 6px;
+    padding: 10px 14px 9px;
+    border-radius: 16px 16px 16px 5px;
   }
   .msg.user .bubble {
-    background: linear-gradient(135deg, rgba(34,230,255,.16), rgba(79,124,255,.22));
-    border-color: rgba(34,230,255,.3);
-    border-radius: 16px 16px 6px 16px;
+    background: linear-gradient(135deg, rgba(124,140,255,.9), rgba(99,113,235,.9));
+    border-color: transparent;
+    border-radius: 16px 16px 5px 16px;
   }
 
-  .meta { font-size: 10px; color: var(--muted); margin-bottom: 5px; letter-spacing: .4px; }
-  .msg.user .meta { color: rgba(220,240,255,.7); }
+  .meta { font-size: 10px; color: var(--muted); margin-bottom: 5px; }
+  .msg.user .meta { color: rgba(255,255,255,.72); }
 
-  .body { font-size: 14.5px; line-height: 1.68; overflow-wrap: anywhere; }
+  .body { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .body p { margin: 0 0 8px; }
   .body p:last-child { margin-bottom: 0; }
   .body code {
-    font-family: var(--font-mono);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12.5px;
-    background: rgba(0,0,0,.34);
-    border: 1px solid rgba(255,255,255,.06);
+    background: rgba(0,0,0,.28);
     padding: 2px 5px;
     border-radius: 6px;
   }
   .body pre {
-    margin: 9px 0;
-    background: rgba(0,0,0,.38);
+    margin: 8px 0;
+    background: rgba(0,0,0,.35);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-word;
   }
-  .body pre code { background: none; border: none; padding: 0; }
-  .body a { color: #8feaff; }
+  .body pre code { background: none; padding: 0; }
+  .body a { color: #9fb0ff; }
   .body .error-text { color: #ffd8de; }
 
   .actions { display: flex; justify-content: flex-end; margin-top: 6px; }
   .copy-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 11px;
-    padding: 3px 6px;
-    border-radius: 6px;
+    background: none; border: none; color: var(--muted);
+    font-size: 11px; padding: 3px 6px; border-radius: 6px;
   }
   .copy-btn:hover { color: var(--text); background: rgba(255,255,255,.08); }
 
-  .typing .bubble { padding: 14px 16px; }
+  .typing .bubble { padding: 13px 15px; }
   .dots { display: flex; gap: 5px; }
   .dots i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted);
     animation: pulse 1s infinite ease-in-out;
   }
   .dots i:nth-child(2) { animation-delay: .15s; }
   .dots i:nth-child(3) { animation-delay: .3s; }
-  @keyframes pulse {
-    0%, 60%, 100% { opacity: .22; transform: translateY(0); }
-    30% { opacity: 1; transform: translateY(-3px); }
-  }
+  @keyframes pulse { 0%,60%,100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 
   /* ---------- Composer ---------- */
   .composer {
-    display: flex;
-    gap: 10px;
-    align-items: flex-end;
+    display: flex; gap: 10px; align-items: flex-end;
     padding: 12px 14px;
     border-top: 1px solid var(--border);
-    background: rgba(0,0,0,.18);
+    background: rgba(0,0,0,.14);
   }
   .composer textarea {
     flex: 1;
     resize: none;
-    min-height: 46px;
-    max-height: 170px;
-    padding: 12px 14px;
+    min-height: 44px;
+    max-height: 160px;
+    padding: 11px 13px;
     border-radius: 13px;
     border: 1px solid var(--border);
-    background: rgba(0,0,0,.24);
+    background: rgba(255,255,255,.06);
     color: var(--text);
     outline: none;
-    line-height: 1.42;
-    transition: border-color .18s ease, box-shadow .18s ease;
+    line-height: 1.4;
   }
-  .composer textarea::placeholder { color: #7381a4; }
-  .composer textarea::-webkit-scrollbar { width: 6px; }
-  .composer textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-  .composer textarea::-webkit-scrollbar-thumb { background: rgba(140,170,230,.24); border-radius: 6px; }
-  .composer textarea:focus {
-    border-color: rgba(34,230,255,.6);
-    box-shadow: 0 0 0 3px rgba(34,230,255,.12);
-  }
+  .composer textarea::placeholder { color: #7885a8; }
+  .composer textarea:focus { border-color: rgba(124,140,255,.7); box-shadow: 0 0 0 3px rgba(124,140,255,.15); }
 
   .send-btn {
-    min-width: 88px;
-    height: 46px;
-    border: none;
-    border-radius: 13px;
+    min-width: 84px; height: 44px;
+    border: none; border-radius: 13px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #04121a;
-    font-weight: 700;
-    letter-spacing: .4px;
-    transition: filter .18s ease, transform .18s ease;
+    color: #08101f; font-weight: 700;
+    transition: .18s ease;
   }
   .send-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
   .send-btn:disabled { opacity: .45; cursor: not-allowed; }
   .stop-btn {
-    background: rgba(255,92,122,.14);
+    background: rgba(255,122,138,.15);
     color: #ffd0d7;
-    border: 1px solid rgba(255,92,122,.45);
+    border: 1px solid rgba(255,122,138,.45);
   }
 
   .foot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 7px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
-    padding: 3px 0 6px;
+    padding-bottom: 2px;
   }
-  .foot strong { color: var(--gold); font-weight: 600; }
-  .foot .dot { opacity: .45; }
-  .foot .heart { color: var(--gold); }
+  .foot strong { color: #dfe6ff; font-weight: 600; }
+  .foot .dot { margin: 0 6px; opacity: .5; }
 
   /* ---------- Admin modal ---------- */
   .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; }
   .modal[hidden] { display: none !important; }
-  .backdrop { position: absolute; inset: 0; background: rgba(2,4,12,.78); backdrop-filter: blur(8px); }
+  .backdrop { position: absolute; inset: 0; background: rgba(4,7,16,.72); backdrop-filter: blur(6px); }
   .modal-card {
     position: relative;
-    width: min(540px, 100%);
+    width: min(520px, 100%);
     max-height: 90dvh;
     overflow-y: auto;
-    background: linear-gradient(180deg, #0d1428, #090e1e);
+    background: #141c33;
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 24px;
-    box-shadow: 0 34px 100px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.03) inset;
+    box-shadow: 0 30px 90px rgba(0,0,0,.6);
   }
-  .modal-card::-webkit-scrollbar { width: 8px; }
-  .modal-card::-webkit-scrollbar-thumb { background: rgba(140,170,230,.22); border-radius: 8px; }
   .modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; }
-  .modal-card h2 {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 18px;
-    letter-spacing: 1.4px;
-  }
+  .modal-card h2 { margin: 0 0 6px; font-size: 19px; }
   .modal-card .lead { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 
-  .field { margin-bottom: 14px; }
-  .field label {
-    display: block;
-    font-size: 11px;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .field input,
-  .field select,
-  .field textarea {
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
     width: 100%;
-    padding: 11px 12px;
-    border-radius: 11px;
-    border: 1px solid var(--border);
-    background: rgba(0,0,0,.26);
-    color: var(--text);
-    outline: none;
-    transition: border-color .18s ease, box-shadow .18s ease;
-  }
-  .field textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus {
-    border-color: rgba(34,230,255,.6);
-    box-shadow: 0 0 0 3px rgba(34,230,255,.11);
-  }
-  .field small { display: block; margin-top: 6px; color: #7f8cad; font-size: 11px; line-height: 1.5; }
-
-  /* Native dropdown fix: options must not inherit white text on a white popup */
-  .field select {
-    appearance: none;
-    -webkit-appearance: none;
-    background-image:
-      linear-gradient(45deg, transparent 50%, #9fb6e6 50%),
-      linear-gradient(135deg, #9fb6e6 50%, transparent 50%);
-    background-position:
-      calc(100% - 18px) calc(50% + 1px),
-      calc(100% - 13px) calc(50% + 1px);
-    background-size: 5px 5px, 5px 5px;
-    background-repeat: no-repeat;
-    padding-right: 36px;
-    cursor: pointer;
-  }
-  .field select option,
-  .field select optgroup {
-    background-color: #0c1326;
-    color: #eaf2ff;
-  }
-  .field select option:checked,
-  .field select option:hover {
-    background-color: #16406a;
-    color: #ffffff;
-  }
-
-  .count { color: var(--accent); font-weight: 600; }
-  #providerSearch { margin-bottom: 8px; }
-  .select-row { display: flex; gap: 8px; align-items: stretch; }
-  .select-row select { flex: 1; min-width: 0; }
-  .mini-btn {
-    flex: 0 0 46px;
+    padding: 10px 12px;
     border-radius: 11px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,.05);
     color: var(--text);
+    outline: none;
+  }
+  .field textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: rgba(124,140,255,.7);
+    box-shadow: 0 0 0 3px rgba(124,140,255,.14);
+  }
+  .field small { display: block; margin-top: 5px; color: #7f8cad; font-size: 10.5px; line-height: 1.5; }
+
+  .count { color: var(--accent-2); font-weight: 600; }
+  #providerSearch { margin-bottom: 8px; }
+  .select-row { display: flex; gap: 8px; align-items: stretch; }
+  .select-row select { flex: 1; min-width: 0; }
+  .mini-btn {
+    flex: 0 0 44px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.06);
+    color: var(--text);
     font-size: 17px;
     line-height: 1;
-    transition: background .18s ease;
   }
-  .mini-btn:hover:not(:disabled) { background: rgba(34,230,255,.14); }
+  .mini-btn:hover:not(:disabled) { background: rgba(124,140,255,.22); }
   .mini-btn:disabled { opacity: .45; cursor: not-allowed; }
   #providerHint.warn { color: #ffb3be; }
 
   .row { display: flex; gap: 10px; }
   .row .field { flex: 1; }
 
-  .advanced {
-    margin: 2px 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: rgba(0,0,0,.16);
-    padding: 0 12px;
-  }
-  .advanced summary {
-    cursor: pointer;
-    padding: 11px 2px;
-    font-size: 11px;
-    letter-spacing: .6px;
-    text-transform: uppercase;
-    color: var(--muted);
-    list-style: none;
-  }
-  .advanced summary::-webkit-details-marker { display: none; }
-  .advanced summary::before { content: "+"; display: inline-block; width: 14px; color: var(--accent); font-weight: 700; }
-  .advanced[open] summary::before { content: "−"; }
-  .advanced[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-  .advanced .field { margin-bottom: 12px; }
-
   .btn {
     width: 100%;
-    padding: 12px 14px;
-    border: none;
-    border-radius: 11px;
+    padding: 11px 14px;
+    border: none; border-radius: 11px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #04121a;
-    font-weight: 700;
-    letter-spacing: .3px;
-    transition: filter .18s ease, transform .18s ease;
+    color: #08101f; font-weight: 700;
   }
-  .btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
   .btn.ghost {
-    background: rgba(255,255,255,.05);
+    background: rgba(255,255,255,.06);
     color: var(--text);
     border: 1px solid var(--border);
     font-weight: 500;
@@ -518,38 +360,25 @@
   .err { color: var(--danger); font-size: 12px; min-height: 16px; margin: 4px 0 10px; }
 
   .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
+    position: fixed; left: 50%; bottom: 24px;
     transform: translate(-50%, 20px);
-    background: #0d1730;
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
-    box-shadow: 0 14px 40px rgba(0,0,0,.55);
-    opacity: 0;
-    pointer-events: none;
+    background: #eef2ff; color: #0b1020;
+    padding: 10px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+    opacity: 0; pointer-events: none;
     transition: .25s ease;
     z-index: 80;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 600px) {
+  @media (max-width: 560px) {
     .app { padding: 10px 10px 10px; gap: 10px; }
-    .topbar { padding: 12px 13px; gap: 10px; }
-    .logo { width: 38px; height: 38px; font-size: 19px; }
-    .brand h1 { font-size: 15px; letter-spacing: 2px; }
-    .brand p { display: none; }
     .model-pill { display: none; }
-    .bubble { max-width: 88%; }
-    .messages { padding: 18px 14px; }
+    .bubble { max-width: 86%; }
     .composer { padding: 10px; }
     .send-btn { min-width: 68px; }
-    .modal-card { padding: 20px; border-radius: 16px; }
-    .row { flex-direction: column; gap: 0; }
+    .modal-card { padding: 20px; }
   }
 </style>
 </head>
@@ -557,32 +386,28 @@
 
 <div class="app">
   <header class="topbar">
-    <div class="logo">✨</div>
+    <div class="logo">âœ¨</div>
     <div class="brand">
-      <h1>StarAI</h1>
-      <p>One shared key, set by the admin — just open and chat.</p>
+      <h1>AI Chat</h1>
+      <p>One shared API key, set by the admin â€” just open and chat.</p>
     </div>
-    <div class="model-pill" id="modelPill" title="Active model">loading…</div>
-    <button class="icon-btn" id="clearBtn" title="Clear chat" aria-label="Clear chat">🗑</button>
-    <button class="icon-btn" id="adminBtn" title="Admin settings" aria-label="Admin settings">⚙</button>
+    <div class="model-pill" id="modelPill" title="Active model">loadingâ€¦</div>
+    <button class="icon-btn" id="clearBtn" title="Clear chat" aria-label="Clear chat">ðŸ—‘</button>
+    <button class="icon-btn" id="adminBtn" title="Admin settings" aria-label="Admin settings">âš™</button>
   </header>
 
   <main class="chat">
     <div class="messages" id="messages"></div>
 
     <form class="composer" id="composer">
-      <textarea id="input" rows="1" placeholder="Type your message…  (Enter to send, Shift+Enter for a new line)" autocomplete="off"></textarea>
+      <textarea id="input" rows="1" placeholder="Type your messageâ€¦  (Enter to send, Shift+Enter for a new line)" autocomplete="off"></textarea>
       <button type="submit" class="send-btn" id="sendBtn">Send</button>
       <button type="button" class="send-btn stop-btn" id="stopBtn" hidden>Stop</button>
     </form>
   </main>
 
   <footer class="foot">
-    <span>StarAI</span>
-    <span class="dot">•</span>
-    <span>Credits: <strong>Shekhar Gnawali</strong></span>
-    <span class="dot">•</span>
-    <span class="heart">♥</span>
+    Single-file AI chat <span class="dot">â€¢</span> Credits: <strong>Shekhar Gnawali</strong>
   </footer>
 </div>
 
@@ -590,7 +415,7 @@
 <div class="modal" id="adminModal" hidden>
   <div class="backdrop" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <button class="icon-btn modal-close" data-close aria-label="Close">×</button>
+    <button class="icon-btn modal-close" data-close aria-label="Close">Ã—</button>
 
     <div id="loginView">
       <h2 id="adminTitle">Admin access</h2>
@@ -601,7 +426,7 @@
       </div>
       <div class="err" id="loginErr"></div>
       <button class="btn" id="unlockBtn">Unlock settings</button>
-      <p class="hint">The passcode is private and is not displayed here. Ask the site owner if you need access.</p>
+      <p class="hint">Default passcode: <strong>admin-12266 </strong> â€” change it inside the settings.</p>
     </div>
 
     <div id="adminView" hidden>
@@ -610,35 +435,32 @@
 
       <div class="field">
         <label for="cfgProvider">Provider <span class="count" id="providerCount"></span></label>
-        <input type="text" id="providerSearch" placeholder="Search providers… OpenAI, Claude, Gemini, Groq, Ollama…" autocomplete="off" />
+        <input type="text" id="providerSearch" placeholder="Search providersâ€¦ OpenAI, Claude, Gemini, Groq, Ollamaâ€¦" autocomplete="off" />
         <select id="cfgProvider"></select>
-        <small id="providerHint">Pick a provider — the base URL and model list fill in automatically.</small>
+        <small id="providerHint">Pick a provider â€” the base URL and model list fill in automatically.</small>
       </div>
 
       <div class="field">
         <label for="cfgModel">Model</label>
         <div class="select-row">
           <select id="cfgModel"></select>
-          <button type="button" class="mini-btn" id="loadModelsBtn" title="Load the latest model list from this provider">↻</button>
+          <button type="button" class="mini-btn" id="loadModelsBtn" title="Load the latest model list from this provider">â†»</button>
         </div>
         <input type="text" id="cfgModelCustom" placeholder="Type a model ID" autocomplete="off" hidden />
-        <small id="modelHint">Preset models come from the provider catalog. Choose “Custom model” if yours isn’t listed.</small>
+        <small id="modelHint">Preset models come from the provider catalog. Choose â€œCustom modelâ€ if yours isnâ€™t listed.</small>
+      </div>
+
+      <div class="field">
+        <label for="cfgBaseUrl">Base URL</label>
+        <input type="text" id="cfgBaseUrl" placeholder="https://api.openai.com/v1" />
+        <small>Auto-filled for the selected provider. You can override it for a proxy or self-hosted endpoint. Include the <code>/v1</code> part where needed.</small>
       </div>
 
       <div class="field">
         <label for="cfgApiKey">API key (shared by everyone)</label>
-        <input type="password" id="cfgApiKey" placeholder="sk-… or AIza…" autocomplete="off" />
-        <small>Paste the key once. It is stored in this browser and used for every chat. For a public site, use a restricted key with a spending limit or a server proxy.</small>
+        <input type="password" id="cfgApiKey" placeholder="sk-â€¦ or AIzaâ€¦" autocomplete="off" />
+        <small>Stored in this browser's localStorage and sent by the page. Anyone with page access can see it â€” use a restricted key or a server proxy for public sites.</small>
       </div>
-
-      <details class="advanced">
-        <summary>Advanced — Base URL (auto-filled)</summary>
-        <div class="field">
-          <label for="cfgBaseUrl">Base URL</label>
-          <input type="text" id="cfgBaseUrl" placeholder="https://api.openai.com/v1" />
-          <small>Only change this for a proxy or self-hosted endpoint. It is filled in automatically for the selected provider.</small>
-        </div>
-      </details>
 
       <div class="field">
         <label for="cfgSystem">System prompt / personality</label>
@@ -647,14 +469,13 @@
 
       <div class="field">
         <label for="cfgPasscode">New admin passcode</label>
-        <input type="password" id="cfgPasscode" placeholder="Leave blank to keep current" autocomplete="new-password" />
+        <input type="text" id="cfgPasscode" placeholder="Leave blank to keep current" autocomplete="new-password" />
       </div>
 
       <div class="err" id="saveErr"></div>
       <button class="btn" id="saveBtn">Save settings</button>
-      <button class="btn ghost" id="downloadBtn">Download site with this key (for sharing)</button>
       <button class="btn ghost" id="resetBtn">Reset to values written in the file</button>
-      <p class="hint">Visitors each have their own browser storage. To make one key work for everyone, save your settings, click <strong>Download site with this key</strong>, then upload that <code>index.html</code> to GitHub. If requests fail with a CORS error, use a server-side proxy.</p>
+      <p class="hint">If requests fail with a CORS error, point Base URL at a server-side proxy that forwards the request to the AI provider.</p>
     </div>
   </div>
 </div>
@@ -663,9 +484,9 @@
 
 <script>
 /* ============================================================
-   ADMIN DEFAULTS — edit these values in the file to set one
+   ADMIN DEFAULTS â€” edit these values in the file to set one
    fixed API/key/model for every visitor who opens this page.
-   The in-page admin panel (⚙) can override them per browser.
+   The in-page admin panel (âš™) can override them per browser.
    ============================================================ */
 const ADMIN = {
   provider: "openai",                       // provider id from the catalog below
@@ -673,8 +494,7 @@ const ADMIN = {
   model: "gpt-4o-mini",                     // model id shown in the admin dropdown
   apiKey: "",                               // <-- paste the shared key here
   systemPrompt: "You are a helpful, friendly AI assistant. Keep answers clear, accurate and concise.",
-  // Passcode is stored as a hash, not as plain text. Change it from the admin panel.
-  passcodeHash: "2cqn7nh8ov0"
+  passcode: "admin-12266"                    // <-- change this before sharing
 };
 
 /* Provider catalog: 120+ chat providers, gateways and local servers.
@@ -817,7 +637,6 @@ const els = {
   saveBtn: $("saveBtn"), saveErr: $("saveErr"), resetBtn: $("resetBtn"),
   cfgProvider: $("cfgProvider"), cfgModel: $("cfgModel"), cfgBaseUrl: $("cfgBaseUrl"),
   cfgApiKey: $("cfgApiKey"), cfgSystem: $("cfgSystem"), cfgPasscode: $("cfgPasscode"),
-  downloadBtn: $("downloadBtn"),
   cfgModelCustom: $("cfgModelCustom"), providerSearch: $("providerSearch"),
   providerCount: $("providerCount"), providerHint: $("providerHint"),
   modelHint: $("modelHint"), loadModelsBtn: $("loadModelsBtn")
@@ -845,21 +664,6 @@ function getProvider(id) {
     || PROVIDERS[0];
 }
 
-/* Small non-cryptographic hash so the passcode is not stored or shown as plain text.
-   This is a UI gate, not server-grade security. */
-function passHash(text) {
-  const s = "starai::" + String(text);
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0; i < s.length; i++) {
-    const ch = s.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-}
-
 function loadConfig() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORE_CONFIG) || "{}") || {}; } catch (_) {}
@@ -883,8 +687,8 @@ function showToast(text) {
 function updateModelPill() {
   const cfg = loadConfig();
   const p = getProvider(cfg.provider);
-  els.modelPill.textContent = p.name + " · " + (cfg.model || "default");
-  els.modelPill.title = "Active provider: " + p.name + (cfg.model ? " · " + cfg.model : "");
+  els.modelPill.textContent = p.name + " Â· " + (cfg.model || "default");
+  els.modelPill.title = "Active provider: " + p.name + (cfg.model ? " Â· " + cfg.model : "");
 }
 
 /* ------------------ Rendering helpers ------------------ */
@@ -908,7 +712,7 @@ function renderMarkdown(raw) {
   s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  s = s.replace(/^[-*] /gm, "• ");
+  s = s.replace(/^[-*] /gm, "â€¢ ");
   s = s.replace(/\n/g, "<br>");
   s = s.replace(/\u0000CB(\d+)\u0000/g, (_, i) => "<pre><code>" + blocks[Number(i)] + "</code></pre>");
   return s;
@@ -925,7 +729,7 @@ function scrollToBottom() {
 function renderEmpty() {
   els.messages.innerHTML = `
     <div class="empty">
-      <div class="spark">✨</div>
+      <div class="spark">âœ¨</div>
       <h2>Ask me anything</h2>
       <p>Chats are powered by the API key your admin configured. No sign-up, no key entry needed.</p>
       <div class="chips">
@@ -967,7 +771,7 @@ function addMessage(role, text, isError = false) {
 
   const meta = document.createElement("div");
   meta.className = "meta";
-  meta.textContent = (role === "user" ? "You" : "Assistant") + " · " + timeLabel(item.time);
+  meta.textContent = (role === "user" ? "You" : "Assistant") + " Â· " + timeLabel(item.time);
 
   const body = document.createElement("div");
   body.className = "body" + (isError ? " error-text" : "");
@@ -981,7 +785,7 @@ function addMessage(role, text, isError = false) {
     const copy = document.createElement("button");
     copy.className = "copy-btn";
     copy.type = "button";
-    copy.textContent = "⧉ Copy";
+    copy.textContent = "â§‰ Copy";
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(text);
@@ -1058,14 +862,14 @@ async function callAPI(cfg, history) {
     const model = String(cfg.model || (provider.models && provider.models[0]) || "").trim();
 
     if (!base) {
-      throw new Error("No Base URL is set for " + provider.name + ". Add one in ⚙ admin, or point it at a proxy/gateway.");
+      throw new Error("No Base URL is set for " + provider.name + ". Add one in âš™ admin, or point it at a proxy/gateway.");
     }
     if (!model) {
-      throw new Error("No model is selected. Pick one in ⚙ admin.");
+      throw new Error("No model is selected. Pick one in âš™ admin.");
     }
     const needsKey = provider.cat !== "local" && provider.id !== "custom";
     if (needsKey && !cfg.apiKey) {
-      throw new Error("An API key is required for " + provider.name + ". Add it in ⚙ admin.");
+      throw new Error("An API key is required for " + provider.name + ". Add it in âš™ admin.");
     }
 
     let url, body, headers;
@@ -1087,8 +891,7 @@ async function callAPI(cfg, history) {
       headers = {
         "Content-Type": "application/json",
         "x-api-key": cfg.apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
+        "anthropic-version": "2023-06-01"
       };
       body = {
         model,
@@ -1137,7 +940,7 @@ async function callAPI(cfg, history) {
       if (cfg.apiKey) headers.Authorization = "Bearer " + cfg.apiKey;
       if (provider.id === "openrouter") {
         headers["HTTP-Referer"] = location.origin || "https://localhost";
-        headers["X-Title"] = "StarAI";
+        headers["X-Title"] = "AI Chat";
       }
       body = {
         model,
@@ -1208,7 +1011,7 @@ async function sendMessage() {
   const cfg = loadConfig();
   const activeProvider = getProvider(cfg.provider);
   if (!cfg.apiKey && activeProvider.cat !== "local" && activeProvider.id !== "custom") {
-    addMessage("assistant", "The admin hasn't configured an API key yet. Click the ⚙ button and add one to start chatting.", true);
+    addMessage("assistant", "The admin hasn't configured an API key yet. Click the âš™ button and add one to start chatting.", true);
     return;
   }
 
@@ -1230,7 +1033,7 @@ async function sendMessage() {
       addMessage("assistant", "Request stopped.", true);
     } else {
       const detail = err && err.message ? err.message : String(err);
-      addMessage("assistant", "⚠️ Couldn't get a reply.\n\n" + detail + "\n\nCheck the API key, model name, network connection, and CORS settings in ⚙ admin.", true);
+      addMessage("assistant", "âš ï¸ Couldn't get a reply.\n\n" + detail + "\n\nCheck the API key, model name, network connection, and CORS settings in âš™ admin.", true);
     }
   } finally {
     setBusy(false);
@@ -1318,7 +1121,7 @@ function fillModelSelect(models, selectedModel) {
 
   const customOpt = document.createElement("option");
   customOpt.value = "__custom__";
-  customOpt.textContent = "✏️ Custom model… (type your own)";
+  customOpt.textContent = "âœï¸ Custom modelâ€¦ (type your own)";
   els.cfgModel.append(customOpt);
 
   const wanted = String(selectedModel || "").trim();
@@ -1350,19 +1153,19 @@ function updateAdminHints() {
   els.cfgApiKey.placeholder = p.key ? "e.g. " + p.key : "API key";
 
   if (p.api === "proxy") {
-    els.providerHint.textContent = "⚠ " + p.name + " needs OAuth/cloud credentials. Point the Base URL at a proxy or gateway that accepts an API key.";
+    els.providerHint.textContent = "âš  " + p.name + " needs OAuth/cloud credentials. Point the Base URL at a proxy or gateway that accepts an API key.";
     els.providerHint.classList.add("warn");
   } else if (p.cat === "local") {
-    els.providerHint.textContent = "Local server — no real API key needed. Start it, then use its base URL.";
+    els.providerHint.textContent = "Local server â€” no real API key needed. Start it, then use its base URL.";
     els.providerHint.classList.remove("warn");
   } else {
-    els.providerHint.textContent = "Requests go directly to " + p.name + (p.doc ? " · docs: " + p.doc : "");
+    els.providerHint.textContent = "Requests go directly to " + p.name + (p.doc ? " Â· docs: " + p.doc : "");
     els.providerHint.classList.remove("warn");
   }
 
   els.modelHint.textContent = (p.models && p.models.length)
-    ? p.models.length + " preset model" + (p.models.length === 1 ? "" : "s") + " loaded. Use ↻ for the live list, or “Custom model” for anything else."
-    : "Choose “Custom model” and type the model ID.";
+    ? p.models.length + " preset model" + (p.models.length === 1 ? "" : "s") + " loaded. Use â†» for the live list, or â€œCustom modelâ€ for anything else."
+    : "Choose â€œCustom modelâ€ and type the model ID.";
 }
 
 function openModal() {
@@ -1394,21 +1197,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.mod
 
 function tryUnlock() {
   const cfg = loadConfig();
-  const entered = els.passInput.value;
-  const hashOk = cfg.passcodeHash && passHash(entered) === cfg.passcodeHash;
-  const legacyOk = cfg.passcode && entered === String(cfg.passcode);
-
-  if (hashOk || legacyOk) {
-    // Migrate any old plain-text passcode to a hash.
-    if (cfg.passcode || !cfg.passcodeHash) {
-      cfg.passcodeHash = passHash(entered);
-      delete cfg.passcode;
-      saveConfig(cfg);
-    }
+  if (els.passInput.value === String(cfg.passcode || "")) {
     els.loginView.hidden = true;
     els.adminView.hidden = false;
     els.loginErr.textContent = "";
-    els.passInput.value = "";
     setTimeout(() => els.providerSearch.focus(), 30);
   } else {
     els.loginErr.textContent = "Incorrect passcode.";
@@ -1455,21 +1247,17 @@ els.loadModelsBtn.addEventListener("click", async () => {
 
   if (!base) { showToast("Set the Base URL first"); return; }
   if (!key && p.cat !== "local") { showToast("Add the API key first"); return; }
-  if (p.api === "azure") { showToast("Azure uses deployment names — type yours with Custom model"); return; }
+  if (p.api === "azure") { showToast("Azure uses deployment names â€” type yours with Custom model"); return; }
 
   els.loadModelsBtn.disabled = true;
-  els.loadModelsBtn.textContent = "…";
+  els.loadModelsBtn.textContent = "â€¦";
   try {
     let url, headers = {};
     if (p.api === "gemini") {
       url = base + "/models?key=" + encodeURIComponent(key);
     } else if (p.api === "anthropic") {
       url = base + "/models";
-      headers = {
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
-      };
+      headers = { "x-api-key": key, "anthropic-version": "2023-06-01" };
     } else if (p.api === "cohere") {
       url = base + "/models";
       headers = { "Authorization": "Bearer " + key };
@@ -1504,7 +1292,7 @@ els.loadModelsBtn.addEventListener("click", async () => {
     showToast("Couldn't load models: " + (err && err.message ? err.message : err));
   } finally {
     els.loadModelsBtn.disabled = false;
-    els.loadModelsBtn.textContent = "↻";
+    els.loadModelsBtn.textContent = "â†»";
   }
 });
 
@@ -1523,72 +1311,12 @@ els.saveBtn.addEventListener("click", () => {
   cfg.apiKey = els.cfgApiKey.value.trim();
   cfg.systemPrompt = els.cfgSystem.value;
   const newPass = els.cfgPasscode.value.trim();
-  if (newPass) {
-    cfg.passcodeHash = passHash(newPass);
-    delete cfg.passcode;
-  }
+  if (newPass) cfg.passcode = newPass;
   saveConfig(cfg);
   updateModelPill();
   els.saveErr.textContent = "";
   closeModal();
   showToast("Settings saved");
-});
-
-function buildAdminBlock(cfg) {
-  return [
-    "const ADMIN = {",
-    "  provider: " + JSON.stringify(cfg.provider) + ",",
-    "  baseUrl: " + JSON.stringify(cfg.baseUrl) + ",",
-    "  model: " + JSON.stringify(cfg.model) + ",",
-    "  apiKey: " + JSON.stringify(cfg.apiKey || "") + ",",
-    "  systemPrompt: " + JSON.stringify(cfg.systemPrompt || "") + ",",
-    "  // Passcode is stored as a hash, not as plain text. Change it from the admin panel.",
-    "  passcodeHash: " + JSON.stringify(cfg.passcodeHash || ""),
-    "};"
-  ].join("\n");
-}
-
-els.downloadBtn.addEventListener("click", async () => {
-  const cfg = loadConfig();
-  if (!cfg.apiKey) {
-    showToast("Add and save an API key first");
-    return;
-  }
-
-  els.downloadBtn.disabled = true;
-  els.downloadBtn.textContent = "Preparing…";
-  try {
-    let html = "";
-    try {
-      const res = await fetch(location.href.split("#")[0], { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      html = await res.text();
-    } catch (_) {
-      html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    }
-
-    const block = buildAdminBlock(cfg);
-    if (!/const ADMIN = \{[\s\S]*?\n\};/.test(html)) {
-      throw new Error("could not find the settings block");
-    }
-    html = html.replace(/const ADMIN = \{[\s\S]*?\n\};/, block);
-
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    showToast("Downloaded — upload this index.html to GitHub");
-  } catch (err) {
-    showToast("Couldn't prepare the file: " + (err && err.message ? err.message : err));
-  } finally {
-    els.downloadBtn.disabled = false;
-    els.downloadBtn.textContent = "Download site with this key (for sharing)";
-  }
 });
 
 els.resetBtn.addEventListener("click", () => {
@@ -1605,5 +1333,4 @@ autoResize();
 </script>
 </body>
 </html>
-
 
