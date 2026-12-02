@@ -3,50 +3,61 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Chat — Credits: Shekhar Gnawali</title>
-<meta name="description" content="A simple single-file AI chat with an admin-configured API key." />
+<title>StarAI — Infinite Aura AI</title>
+<meta name="description" content="StarAI is a fast, single-file AI chat. One shared key, set by the admin — just open and chat." />
+<meta name="theme-color" content="#04050d" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
   :root {
-    --bg: #0b1020;
-    --bg-2: #111a33;
-    --panel: rgba(255,255,255,.055);
-    --panel-strong: rgba(255,255,255,.09);
-    --border: rgba(255,255,255,.12);
-    --text: #eef2ff;
-    --muted: #9aa6c4;
-    --accent: #7c8cff;
-    --accent-2: #36d1c4;
-    --danger: #ff7a8a;
+    --bg: #04050d;
+    --bg-2: #080b18;
+    --panel: rgba(255,255,255,.035);
+    --panel-2: rgba(255,255,255,.07);
+    --border: rgba(120,190,255,.16);
+    --border-strong: rgba(120,190,255,.34);
+    --text: #f2f6ff;
+    --muted: #93a1c4;
+    --accent: #22e6ff;
+    --accent-2: #4f7cff;
+    --gold: #ffd35c;
+    --danger: #ff5c7a;
     --radius: 18px;
-    --shadow: 0 18px 50px rgba(0,0,0,.35);
+    --shadow: 0 24px 70px rgba(0,0,0,.55);
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
-
   html, body { height: 100%; }
 
   body {
     margin: 0;
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
+    font-size: 16px;
     color: var(--text);
     background:
-      radial-gradient(900px 500px at 12% -10%, rgba(124,140,255,.25), transparent 60%),
-      radial-gradient(800px 500px at 100% 0%, rgba(54,209,196,.16), transparent 55%),
-      linear-gradient(160deg, var(--bg), var(--bg-2));
+      radial-gradient(1000px 620px at 8% -12%, rgba(34,230,255,.11), transparent 62%),
+      radial-gradient(900px 620px at 100% 0%, rgba(79,124,255,.16), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg-2) 58%, #05060f);
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
 
   button, input, textarea, select { font: inherit; }
   button { cursor: pointer; }
+  ::selection { background: rgba(34,230,255,.28); }
 
   .app {
-    max-width: 880px;
+    max-width: 920px;
     margin: 0 auto;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: 18px 16px 14px;
+    padding: 18px 16px 12px;
     gap: 14px;
   }
 
@@ -54,54 +65,74 @@
   .topbar {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    background: var(--panel);
+    gap: 14px;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, rgba(13,17,34,.92), rgba(8,11,24,.72));
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 44px rgba(34,230,255,.05), inset 0 1px 0 rgba(255,255,255,.05);
   }
 
   .logo {
-    width: 42px; height: 42px;
-    display: grid; place-items: center;
-    border-radius: 13px;
-    font-size: 21px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: 0 8px 22px rgba(124,140,255,.35);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 22px;
+    background: radial-gradient(circle at 30% 24%, #fff8d8, var(--gold) 46%, #ff9d2e 100%);
+    color: #1a1200;
+    box-shadow: 0 0 24px rgba(255,211,92,.42);
     flex: 0 0 auto;
   }
 
   .brand { min-width: 0; flex: 1; }
-  .brand h1 { margin: 0; font-size: 17px; letter-spacing: .2px; }
-  .brand p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .brand h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #ffffff, #9df7ff 46%, #7d9dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); letter-spacing: .2px; }
 
   .model-pill {
-    font-size: 11px;
-    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #a9f4ff;
     border: 1px solid var(--border);
-    background: rgba(0,0,0,.18);
-    padding: 5px 9px;
+    background: rgba(34,230,255,.06);
+    padding: 6px 10px;
     border-radius: 999px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 180px;
+    max-width: 200px;
   }
 
   .icon-btn {
-    width: 38px; height: 38px;
-    display: grid; place-items: center;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
     border-radius: 11px;
     border: 1px solid var(--border);
-    background: var(--panel-strong);
+    background: var(--panel-2);
     color: var(--text);
     font-size: 17px;
     line-height: 1;
-    transition: .18s ease;
+    transition: background .18s ease, transform .18s ease, border-color .18s ease;
     flex: 0 0 auto;
   }
-  .icon-btn:hover { background: rgba(124,140,255,.22); transform: translateY(-1px); }
+  .icon-btn:hover {
+    background: rgba(34,230,255,.14);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
   .icon-btn:active { transform: translateY(0); }
 
   /* ---------- Chat area ---------- */
@@ -110,7 +141,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    background: var(--panel);
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
@@ -119,209 +150,358 @@
 
   .messages {
     flex: 1;
-    min-height: 240px;
+    min-height: 260px;
     overflow-y: auto;
-    padding: 22px 18px;
+    padding: 24px 20px;
     scroll-behavior: smooth;
   }
   .messages::-webkit-scrollbar { width: 8px; }
-  .messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: rgba(140,170,230,.22); border-radius: 8px; }
+  .messages::-webkit-scrollbar-thumb:hover { background: rgba(140,170,230,.36); }
 
   .empty {
     height: 100%;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; gap: 14px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
     color: var(--muted);
   }
-  .empty .spark { font-size: 40px; }
-  .empty h2 { margin: 0; color: var(--text); font-size: 20px; }
-  .empty p { margin: 0; font-size: 13px; max-width: 420px; line-height: 1.6; }
+  .empty .spark {
+    font-size: 38px;
+    filter: drop-shadow(0 0 18px rgba(255,211,92,.55));
+  }
+  .empty h2 {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 21px;
+    letter-spacing: 2px;
+  }
+  .empty p { margin: 0; font-size: 13.5px; max-width: 430px; line-height: 1.6; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
   .chip {
     border: 1px solid var(--border);
-    background: rgba(255,255,255,.05);
+    background: rgba(255,255,255,.04);
     color: var(--text);
     border-radius: 999px;
-    padding: 8px 12px;
-    font-size: 12px;
+    padding: 8px 13px;
+    font-size: 12.5px;
     transition: .18s ease;
   }
-  .chip:hover { background: rgba(124,140,255,.2); border-color: rgba(124,140,255,.5); }
+  .chip:hover {
+    background: rgba(34,230,255,.1);
+    border-color: rgba(34,230,255,.4);
+    transform: translateY(-1px);
+  }
 
-  .msg { display: flex; gap: 10px; margin: 0 0 16px; align-items: flex-start; }
+  .msg {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 18px;
+    align-items: flex-start;
+    animation: rise .22s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .msg.user { flex-direction: row-reverse; }
 
   .avatar {
     flex: 0 0 auto;
-    width: 30px; height: 30px;
+    width: 30px;
+    height: 30px;
     border-radius: 10px;
-    display: grid; place-items: center;
-    font-size: 10px; font-weight: 700;
-    background: rgba(255,255,255,.1);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255,255,255,.08);
     color: var(--muted);
     border: 1px solid var(--border);
   }
   .msg.assistant .avatar {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff; border-color: transparent;
+    color: #04121a;
+    border-color: transparent;
   }
 
   .bubble {
     max-width: min(78%, 660px);
-    background: rgba(255,255,255,.06);
+    background: rgba(255,255,255,.055);
     border: 1px solid var(--border);
-    padding: 10px 14px 9px;
-    border-radius: 16px 16px 16px 5px;
+    padding: 11px 15px 10px;
+    border-radius: 16px 16px 16px 6px;
   }
   .msg.user .bubble {
-    background: linear-gradient(135deg, rgba(124,140,255,.9), rgba(99,113,235,.9));
-    border-color: transparent;
-    border-radius: 16px 16px 5px 16px;
+    background: linear-gradient(135deg, rgba(34,230,255,.16), rgba(79,124,255,.22));
+    border-color: rgba(34,230,255,.3);
+    border-radius: 16px 16px 6px 16px;
   }
 
-  .meta { font-size: 10px; color: var(--muted); margin-bottom: 5px; }
-  .msg.user .meta { color: rgba(255,255,255,.72); }
+  .meta { font-size: 10px; color: var(--muted); margin-bottom: 5px; letter-spacing: .4px; }
+  .msg.user .meta { color: rgba(220,240,255,.7); }
 
-  .body { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+  .body { font-size: 14.5px; line-height: 1.68; overflow-wrap: anywhere; }
   .body p { margin: 0 0 8px; }
   .body p:last-child { margin-bottom: 0; }
   .body code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12.5px;
-    background: rgba(0,0,0,.28);
+    background: rgba(0,0,0,.34);
+    border: 1px solid rgba(255,255,255,.06);
     padding: 2px 5px;
     border-radius: 6px;
   }
   .body pre {
-    margin: 8px 0;
-    background: rgba(0,0,0,.35);
+    margin: 9px 0;
+    background: rgba(0,0,0,.38);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 11px 13px;
+    padding: 12px 14px;
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-word;
   }
-  .body pre code { background: none; padding: 0; }
-  .body a { color: #9fb0ff; }
+  .body pre code { background: none; border: none; padding: 0; }
+  .body a { color: #8feaff; }
   .body .error-text { color: #ffd8de; }
 
   .actions { display: flex; justify-content: flex-end; margin-top: 6px; }
   .copy-btn {
-    background: none; border: none; color: var(--muted);
-    font-size: 11px; padding: 3px 6px; border-radius: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 6px;
   }
   .copy-btn:hover { color: var(--text); background: rgba(255,255,255,.08); }
 
-  .typing .bubble { padding: 13px 15px; }
+  .typing .bubble { padding: 14px 16px; }
   .dots { display: flex; gap: 5px; }
   .dots i {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--muted);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
     animation: pulse 1s infinite ease-in-out;
   }
   .dots i:nth-child(2) { animation-delay: .15s; }
   .dots i:nth-child(3) { animation-delay: .3s; }
-  @keyframes pulse { 0%,60%,100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes pulse {
+    0%, 60%, 100% { opacity: .22; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-3px); }
+  }
 
   /* ---------- Composer ---------- */
   .composer {
-    display: flex; gap: 10px; align-items: flex-end;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
     padding: 12px 14px;
     border-top: 1px solid var(--border);
-    background: rgba(0,0,0,.14);
+    background: rgba(0,0,0,.18);
   }
   .composer textarea {
     flex: 1;
     resize: none;
-    min-height: 44px;
-    max-height: 160px;
-    padding: 11px 13px;
+    min-height: 46px;
+    max-height: 170px;
+    padding: 12px 14px;
     border-radius: 13px;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,.06);
+    background: rgba(0,0,0,.24);
     color: var(--text);
     outline: none;
-    line-height: 1.4;
+    line-height: 1.42;
+    transition: border-color .18s ease, box-shadow .18s ease;
   }
-  .composer textarea::placeholder { color: #7885a8; }
-  .composer textarea:focus { border-color: rgba(124,140,255,.7); box-shadow: 0 0 0 3px rgba(124,140,255,.15); }
+  .composer textarea::placeholder { color: #7381a4; }
+  .composer textarea::-webkit-scrollbar { width: 6px; }
+  .composer textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  .composer textarea::-webkit-scrollbar-thumb { background: rgba(140,170,230,.24); border-radius: 6px; }
+  .composer textarea:focus {
+    border-color: rgba(34,230,255,.6);
+    box-shadow: 0 0 0 3px rgba(34,230,255,.12);
+  }
 
   .send-btn {
-    min-width: 84px; height: 44px;
-    border: none; border-radius: 13px;
+    min-width: 88px;
+    height: 46px;
+    border: none;
+    border-radius: 13px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #08101f; font-weight: 700;
-    transition: .18s ease;
+    color: #04121a;
+    font-weight: 700;
+    letter-spacing: .4px;
+    transition: filter .18s ease, transform .18s ease;
   }
   .send-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
   .send-btn:disabled { opacity: .45; cursor: not-allowed; }
   .stop-btn {
-    background: rgba(255,122,138,.15);
+    background: rgba(255,92,122,.14);
     color: #ffd0d7;
-    border: 1px solid rgba(255,122,138,.45);
+    border: 1px solid rgba(255,92,122,.45);
   }
 
   .foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
-    padding-bottom: 2px;
+    padding: 3px 0 6px;
   }
-  .foot strong { color: #dfe6ff; font-weight: 600; }
-  .foot .dot { margin: 0 6px; opacity: .5; }
+  .foot strong { color: var(--gold); font-weight: 600; }
+  .foot .dot { opacity: .45; }
+  .foot .heart { color: var(--gold); }
 
   /* ---------- Admin modal ---------- */
   .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; }
   .modal[hidden] { display: none !important; }
-  .backdrop { position: absolute; inset: 0; background: rgba(4,7,16,.72); backdrop-filter: blur(6px); }
+  .backdrop { position: absolute; inset: 0; background: rgba(2,4,12,.78); backdrop-filter: blur(8px); }
   .modal-card {
     position: relative;
-    width: min(520px, 100%);
+    width: min(540px, 100%);
     max-height: 90dvh;
     overflow-y: auto;
-    background: #141c33;
+    background: linear-gradient(180deg, #0d1428, #090e1e);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 24px;
-    box-shadow: 0 30px 90px rgba(0,0,0,.6);
+    box-shadow: 0 34px 100px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.03) inset;
   }
+  .modal-card::-webkit-scrollbar { width: 8px; }
+  .modal-card::-webkit-scrollbar-thumb { background: rgba(140,170,230,.22); border-radius: 8px; }
   .modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; }
-  .modal-card h2 { margin: 0 0 6px; font-size: 19px; }
+  .modal-card h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 1.4px;
+  }
   .modal-card .lead { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 
-  .field { margin-bottom: 13px; }
-  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .field input, .field select, .field textarea {
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
     width: 100%;
-    padding: 10px 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,.26);
+    color: var(--text);
+    outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .field textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: rgba(34,230,255,.6);
+    box-shadow: 0 0 0 3px rgba(34,230,255,.11);
+  }
+  .field small { display: block; margin-top: 6px; color: #7f8cad; font-size: 11px; line-height: 1.5; }
+
+  /* Native dropdown fix: options must not inherit white text on a white popup */
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #9fb6e6 50%),
+      linear-gradient(135deg, #9fb6e6 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) calc(50% + 1px),
+      calc(100% - 13px) calc(50% + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  .field select option,
+  .field select optgroup {
+    background-color: #0c1326;
+    color: #eaf2ff;
+  }
+  .field select option:checked,
+  .field select option:hover {
+    background-color: #16406a;
+    color: #ffffff;
+  }
+
+  .count { color: var(--accent); font-weight: 600; }
+  #providerSearch { margin-bottom: 8px; }
+  .select-row { display: flex; gap: 8px; align-items: stretch; }
+  .select-row select { flex: 1; min-width: 0; }
+  .mini-btn {
+    flex: 0 0 46px;
     border-radius: 11px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,.05);
     color: var(--text);
-    outline: none;
+    font-size: 17px;
+    line-height: 1;
+    transition: background .18s ease;
   }
-  .field textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    border-color: rgba(124,140,255,.7);
-    box-shadow: 0 0 0 3px rgba(124,140,255,.14);
-  }
-  .field small { display: block; margin-top: 5px; color: #7f8cad; font-size: 10.5px; line-height: 1.5; }
+  .mini-btn:hover:not(:disabled) { background: rgba(34,230,255,.14); }
+  .mini-btn:disabled { opacity: .45; cursor: not-allowed; }
+  #providerHint.warn { color: #ffb3be; }
 
   .row { display: flex; gap: 10px; }
   .row .field { flex: 1; }
 
+  .advanced {
+    margin: 2px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(0,0,0,.16);
+    padding: 0 12px;
+  }
+  .advanced summary {
+    cursor: pointer;
+    padding: 11px 2px;
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    list-style: none;
+  }
+  .advanced summary::-webkit-details-marker { display: none; }
+  .advanced summary::before { content: "+"; display: inline-block; width: 14px; color: var(--accent); font-weight: 700; }
+  .advanced[open] summary::before { content: "−"; }
+  .advanced[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .advanced .field { margin-bottom: 12px; }
+
   .btn {
     width: 100%;
-    padding: 11px 14px;
-    border: none; border-radius: 11px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 11px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #08101f; font-weight: 700;
+    color: #04121a;
+    font-weight: 700;
+    letter-spacing: .3px;
+    transition: filter .18s ease, transform .18s ease;
   }
+  .btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
   .btn.ghost {
-    background: rgba(255,255,255,.06);
+    background: rgba(255,255,255,.05);
     color: var(--text);
     border: 1px solid var(--border);
     font-weight: 500;
@@ -338,25 +518,38 @@
   .err { color: var(--danger); font-size: 12px; min-height: 16px; margin: 4px 0 10px; }
 
   .toast {
-    position: fixed; left: 50%; bottom: 24px;
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
     transform: translate(-50%, 20px);
-    background: #eef2ff; color: #0b1020;
-    padding: 10px 16px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 600;
-    box-shadow: 0 12px 30px rgba(0,0,0,.4);
-    opacity: 0; pointer-events: none;
+    background: #0d1730;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 14px 40px rgba(0,0,0,.55);
+    opacity: 0;
+    pointer-events: none;
     transition: .25s ease;
     z-index: 80;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .app { padding: 10px 10px 10px; gap: 10px; }
+    .topbar { padding: 12px 13px; gap: 10px; }
+    .logo { width: 38px; height: 38px; font-size: 19px; }
+    .brand h1 { font-size: 15px; letter-spacing: 2px; }
+    .brand p { display: none; }
     .model-pill { display: none; }
-    .bubble { max-width: 86%; }
+    .bubble { max-width: 88%; }
+    .messages { padding: 18px 14px; }
     .composer { padding: 10px; }
     .send-btn { min-width: 68px; }
-    .modal-card { padding: 20px; }
+    .modal-card { padding: 20px; border-radius: 16px; }
+    .row { flex-direction: column; gap: 0; }
   }
 </style>
 </head>
@@ -366,8 +559,8 @@
   <header class="topbar">
     <div class="logo">✨</div>
     <div class="brand">
-      <h1>AI Chat</h1>
-      <p>One shared API key, set by the admin — just open and chat.</p>
+      <h1>StarAI</h1>
+      <p>One shared key, set by the admin — just open and chat.</p>
     </div>
     <div class="model-pill" id="modelPill" title="Active model">loading…</div>
     <button class="icon-btn" id="clearBtn" title="Clear chat" aria-label="Clear chat">🗑</button>
@@ -385,7 +578,11 @@
   </main>
 
   <footer class="foot">
-    Single-file AI chat <span class="dot">•</span> Credits: <strong>Shekhar Gnawali</strong>
+    <span>StarAI</span>
+    <span class="dot">•</span>
+    <span>Credits: <strong>Shekhar Gnawali</strong></span>
+    <span class="dot">•</span>
+    <span class="heart">♥</span>
   </footer>
 </div>
 
@@ -404,38 +601,44 @@
       </div>
       <div class="err" id="loginErr"></div>
       <button class="btn" id="unlockBtn">Unlock settings</button>
-      <p class="hint">Default passcode: <strong>admin123</strong> — change it inside the settings.</p>
+      <p class="hint">The passcode is private and is not displayed here. Ask the site owner if you need access.</p>
     </div>
 
     <div id="adminView" hidden>
       <h2>Shared API settings</h2>
-      <p class="lead">These settings apply to everyone who opens this page in this browser. To fix the key for <em>all</em> visitors, also paste it into <code>ADMIN.apiKey</code> near the top of this HTML file.</p>
+      <p class="lead">Choose from <strong>120+ AI providers</strong> and gateways. Provider URLs and model choices are filled in automatically — you only need to enter the API key. These settings apply to everyone who opens this page in this browser.</p>
 
-      <div class="row">
-        <div class="field">
-          <label for="cfgProvider">Provider</label>
-          <select id="cfgProvider">
-            <option value="openai">OpenAI-compatible (chat/completions)</option>
-            <option value="gemini">Google Gemini (generateContent)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cfgModel">Model</label>
-          <input type="text" id="cfgModel" placeholder="gpt-4o-mini" />
-        </div>
+      <div class="field">
+        <label for="cfgProvider">Provider <span class="count" id="providerCount"></span></label>
+        <input type="text" id="providerSearch" placeholder="Search providers… OpenAI, Claude, Gemini, Groq, Ollama…" autocomplete="off" />
+        <select id="cfgProvider"></select>
+        <small id="providerHint">Pick a provider — the base URL and model list fill in automatically.</small>
       </div>
 
       <div class="field">
-        <label for="cfgBaseUrl">Base URL</label>
-        <input type="text" id="cfgBaseUrl" placeholder="https://api.openai.com/v1" />
-        <small>For OpenAI-compatible proxies, include the <code>/v1</code> part. For Gemini: <code>https://generativelanguage.googleapis.com/v1beta</code></small>
+        <label for="cfgModel">Model</label>
+        <div class="select-row">
+          <select id="cfgModel"></select>
+          <button type="button" class="mini-btn" id="loadModelsBtn" title="Load the latest model list from this provider">↻</button>
+        </div>
+        <input type="text" id="cfgModelCustom" placeholder="Type a model ID" autocomplete="off" hidden />
+        <small id="modelHint">Preset models come from the provider catalog. Choose “Custom model” if yours isn’t listed.</small>
       </div>
 
       <div class="field">
         <label for="cfgApiKey">API key (shared by everyone)</label>
         <input type="password" id="cfgApiKey" placeholder="sk-… or AIza…" autocomplete="off" />
-        <small>Stored in this browser's localStorage and sent by the page. Anyone with page access can see it — use a restricted key or a server proxy for public sites.</small>
+        <small>Paste the key once. It is stored in this browser and used for every chat. For a public site, use a restricted key with a spending limit or a server proxy.</small>
       </div>
+
+      <details class="advanced">
+        <summary>Advanced — Base URL (auto-filled)</summary>
+        <div class="field">
+          <label for="cfgBaseUrl">Base URL</label>
+          <input type="text" id="cfgBaseUrl" placeholder="https://api.openai.com/v1" />
+          <small>Only change this for a proxy or self-hosted endpoint. It is filled in automatically for the selected provider.</small>
+        </div>
+      </details>
 
       <div class="field">
         <label for="cfgSystem">System prompt / personality</label>
@@ -444,13 +647,14 @@
 
       <div class="field">
         <label for="cfgPasscode">New admin passcode</label>
-        <input type="text" id="cfgPasscode" placeholder="Leave blank to keep current" autocomplete="new-password" />
+        <input type="password" id="cfgPasscode" placeholder="Leave blank to keep current" autocomplete="new-password" />
       </div>
 
       <div class="err" id="saveErr"></div>
       <button class="btn" id="saveBtn">Save settings</button>
+      <button class="btn ghost" id="downloadBtn">Download site with this key (for sharing)</button>
       <button class="btn ghost" id="resetBtn">Reset to values written in the file</button>
-      <p class="hint">If requests fail with a CORS error, point Base URL at a server-side proxy that forwards the request to the AI provider.</p>
+      <p class="hint">Visitors each have their own browser storage. To make one key work for everyone, save your settings, click <strong>Download site with this key</strong>, then upload that <code>index.html</code> to GitHub. If requests fail with a CORS error, use a server-side proxy.</p>
     </div>
   </div>
 </div>
@@ -464,13 +668,140 @@
    The in-page admin panel (⚙) can override them per browser.
    ============================================================ */
 const ADMIN = {
-  provider: "openai",                       // "openai" | "gemini"
+  provider: "openai",                       // provider id from the catalog below
   baseUrl: "https://api.openai.com/v1",     // change for proxies / other providers
-  model: "gpt-4o-mini",                     // e.g. "gpt-4o-mini", "gemini-2.0-flash"
+  model: "gpt-4o-mini",                     // model id shown in the admin dropdown
   apiKey: "",                               // <-- paste the shared key here
   systemPrompt: "You are a helpful, friendly AI assistant. Keep answers clear, accurate and concise.",
-  passcode: "admin123"                      // <-- change this before sharing
+  // Passcode is stored as a hash, not as plain text. Change it from the admin panel.
+  passcodeHash: "2cqn7nh8ov0"
 };
+
+/* Provider catalog: 120+ chat providers, gateways and local servers.
+   Generated from models.dev + hand-checked special endpoints. */
+const PROVIDERS = [
+{"id":"openai","name":"OpenAI","cat":"lab","api":"openai","base":"https://api.openai.com/v1","models":["gpt-4o-mini","gpt-4o","gpt-4.1","gpt-4.1-mini","o3","o4-mini"],"key":"sk-...","doc":"https://platform.openai.com/docs"},
+{"id":"anthropic","name":"Anthropic","cat":"lab","api":"anthropic","base":"https://api.anthropic.com/v1","models":["claude-fable-5-2","claude-haiku-5-5","claude-sonnet-5-5","claude-opus-5-5","claude-fable-5-1","claude-opus-5","claude-sonnet-5","claude-fable-5","claude-opus-4-8","claude-opus-4-7","claude-sonnet-4-6","claude-opus-4-6","claude-opus-4-5","claude-opus-4-5-20251101","claude-haiku-4-5","claude-haiku-4-5-20251001"],"key":"sk-ant-...","doc":"https://docs.anthropic.com"},
+{"id":"google","name":"Google","cat":"lab","api":"gemini","base":"https://generativelanguage.googleapis.com/v1beta","models":["gemini-4-neon","gemini-4-hydrogen","gemini-4-carbon","gemini-4-argon","gemini-3.8-flash","gemini-flash-latest","gemini-3.7-flash","gemini-3.5-flash-lite","gemini-3.6-flash","gemini-flash-lite-latest","gemini-3.1-flash-lite-image","gemini-3.5-live-translate-preview","gemini-3-pro-image","gemini-3.1-flash-image","gemini-3.5-flash","gemini-3.1-flash-lite","gemini-embedding-2","deep-research-max-preview-04-2026","deep-research-preview-04-2026","gemini-3.1-flash-tts-preview","gemma-4-26b-a4b-it","gemma-4-31b-it","gemini-3.1-flash-live-preview","lyria-3-clip-preview","lyria-3-pro-preview","gemini-3.1-pro-preview","gemini-3.1-pro-preview-customtools","gemini-pro-latest","gemini-3-flash-preview","gemini-2.5-flash-image"],"key":"AIza...","doc":"https://ai.google.dev/gemini-api/docs"},
+{"id":"xai","name":"xAI","cat":"lab","api":"openai","base":"https://api.x.ai/v1","models":["grok-imagine-video-1.5-lite","grok-4.7","grok-4.6","grok-4.5","grok-imagine-video-1.5","grok-4.3","grok-4.20-0309-non-reasoning","grok-4.20-0309-reasoning","grok-4.20-multi-agent-0309","grok-imagine-image","grok-imagine-video"],"key":"xai-...","doc":"https://docs.x.ai"},
+{"id":"mistral","name":"Mistral","cat":"lab","api":"openai","base":"https://api.mistral.ai/v1","models":["deepseek-v4-1-flash-1017","mistral-large-4","mistral-large-latest","zai-glm-5-3-flash","zai-glm-5-3","mistral-medium-2604","mistral-medium-latest","voxtral-mini-tts-latest","mistral-small-2603","mistral-small-latest","voxtral-mini-latest","ministral-14b-2512","ministral-14b-latest","ministral-3b-2512","ministral-3b-latest","ministral-8b-2512","ministral-8b-latest","mistral-large-2512","codestral-2508","voxtral-small-2507","voxtral-small-latest","magistral-medium-latest","codestral-latest","mistral-embed"],"key":"...","doc":"https://docs.mistral.ai"},
+{"id":"cohere","name":"Cohere","cat":"lab","api":"cohere","base":"https://api.cohere.com/v2","models":["north-small-translate-09-2026","north-small-translate-1.0","north-mini-code-1-0","north-mini-code-1.0","command-a-plus-05-2026","tiny-aya-earth","tiny-aya-fire","tiny-aya-global","tiny-aya-water","command-a-translate-08-2025","command-a-reasoning-08-2025","command-a-vision-07-2025","command-a-03-2025","c4ai-aya-vision-32b","command-r7b-arabic-02-2025","command-r7b-12-2024","c4ai-aya-expanse-32b","command-r-08-2024","command-r-plus-08-2024"],"key":"...","doc":"https://docs.cohere.com"},
+{"id":"deepseek","name":"DeepSeek","cat":"lab","api":"openai","base":"https://api.deepseek.com","models":["deepseek-flash","deepseek-v4-flash","deepseek-v4-flash-vision-exp","deepseek-v4-pro"],"key":"DEEPSEEK_API_KEY","doc":"https://api-docs.deepseek.com/quick_start/pricing"},
+{"id":"meta","name":"Meta","cat":"lab","api":"openai","base":"https://api.meta.ai/v1","models":["muse-ember-1.0","muse-wonder-1.0","muse-spark-1.3","muse-spark-1.3-contributor","muse-spark-1.2","muse-spark-1.2-contributor","muse-spark-1.1"],"key":"...","doc":"https://llama.developer.meta.com"},
+{"id":"perplexity","name":"Perplexity","cat":"lab","api":"openai","base":"https://api.perplexity.ai","models":["sonar-deep-research","sonar","sonar-pro","sonar-reasoning-pro"],"key":"pplx-...","doc":"https://docs.perplexity.ai"},
+{"id":"ai21","name":"AI21 Labs","cat":"lab","api":"openai","base":"https://api.ai21.com/studio/v1","models":["jamba-1.5-large","jamba-1.5-mini"],"key":"...","doc":"https://docs.ai21.com"},
+{"id":"togetherai","name":"Together AI","cat":"host","api":"openai","base":"https://api.together.xyz/v1","models":["Qwen/Qwen4-Max","thinkingmachines/Inkling-2-Small","ricursive-ai/Ripple-65B-Preview","tencent/Hy4","moonshotai/Kimi-K3.1-Pro","MiniMaxAI/MiniMax-M3.1-Flash","deepseek-ai/DeepSeek-V4.1-Flash-1017","deepseek-ai/DeepSeek-V4.1-Flash-1017-fast","elorian-labs/glimpse-1.0","meta-models/Muse-Spark-Open-816B-A42B","nvidia/NVIDIA-Nemotron-3.5-Super-VL","reflection/Beam-1.0-501B-A23B","deepseek-ai/DeepSeek-V4.1-Flash","Qwen/Qwen3.8-Flash","zai-org/GLM-5.3-Flash","zai-org/GLM-5.3","deepseek-ai/DeepSeek-V4-Pro-0813","meta-models/Muse-Glimmer-30B","moonshotai/Kimi-K3","thinkingmachines/Inkling","zai-org/GLM-5.2","Qwen/Qwen3.7-Plus","Qwen/Qwen3.7-Max","Qwen/Qwen3.6-Plus","Qwen/Qwen3.5-9B","openai/gpt-oss-120b"],"key":"...","doc":"https://docs.together.ai"},
+{"id":"fireworks-ai","name":"Fireworks AI","cat":"host","api":"openai","base":"https://api.fireworks.ai/inference/v1/","models":["accounts/fireworks/models/inkling-2-mini","accounts/fireworks/models/hy4-flash","accounts/fireworks/models/qwen4-max","accounts/fireworks/models/ultramarine-1-flash-us","accounts/fireworks/models/inkling-2-small","accounts/fireworks/models/kimi-k3p1-pro","accounts/fireworks/routers/kimi-k3p1-pro-ultrafast","accounts/fireworks/routers/kimi-k3p1-pro-us","accounts/fireworks/routers/kimi-latest","accounts/fireworks/models/minimax-m3p1-flash","accounts/fireworks/models/deepseek-v4p1-flash-1017","accounts/fireworks/routers/deepseek-flash-latest","accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex","accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot","accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast","accounts/fireworks/routers/deepseek-v4p1-flash-1017-us","accounts/fireworks/models/muse-spark-open","accounts/fireworks/models/ember-1","accounts/fireworks/models/deepseek-v4p1-flash","accounts/fireworks/routers/deepseek-v4p1-flash-spot","accounts/fireworks/routers/deepseek-v4p1-flash-us","accounts/fireworks/models/glm-5p3-flash","accounts/fireworks/routers/glm-5p3-flash-flex","accounts/fireworks/routers/glm-flash-latest","accounts/fireworks/models/glm-5p3","accounts/fireworks/routers/glm-5p3-fast","accounts/fireworks/routers/glm-5p3-flex","accounts/fireworks/routers/glm-5p3-spot","accounts/fireworks/routers/glm-5p3-us","accounts/fireworks/routers/glm-fast-latest"],"key":"FIREWORKS_API_KEY","doc":"https://fireworks.ai/docs/"},
+{"id":"deepinfra","name":"Deep Infra","cat":"host","api":"openai","base":"https://api.deepinfra.com/v1/openai","models":["thinkingmachines/Inkling-2-Mini","inclusionAI/LingSante-3.1-air-VL","RadixArk/DaisyRose-27B","Qwen/Qwen4-Max","tencent/Hy4-flash","thinkingmachines/Inkling-2-Small","tencent/Hy4","moonshotai/Kimi-K3.1-Pro","deepseek-ai/DeepSeek-V4.1-Flash-1017","nvidia/NVIDIA-Nemotron-3.5-Super-VL","XiaomiMiMo/MiMo-V2.6-Flash","XiaomiMiMo/MiMo-V2.6-Pro","deepseek-ai/DeepSeek-V4.1-Flash","inclusionAI/Ling-3.0-flash-VL","Qwen/Qwen3.8-Flash","zai-org/GLM-5.3-Flash","ibm-granite/granite-4.2-8b","deepseek-ai/DeepSeek-V4-Flash-Vision-Exp","Qwen/Qwen3.8-27B","zai-org/GLM-5.3","deepseek-ai/DeepSeek-V4-Pro-0813","nvidia/NVIDIA-Nemotron-3.5-Lightning","meta-models/Muse-Glimmer-30B","Qwen/Qwen3.8-Max","deepseek-ai/DeepSeek-V4-Flash-0731","thinkingmachines/Inkling-Small","inclusionAI/Ling-3.0-flash","moonshotai/Kimi-K3","zai-org/GLM-5.2","anthropic/claude-fable-5"],"key":"...","doc":"https://deepinfra.com/docs"},
+{"id":"groq","name":"Groq","cat":"host","api":"openai","base":"https://api.groq.com/openai/v1","models":["qwen/qwen3.8-27b","canopylabs/orpheus-v1-english","canopylabs/orpheus-arabic-saudi","openai/gpt-oss-safeguard-20b","openai/gpt-oss-120b","openai/gpt-oss-20b","meta-llama/llama-prompt-guard-2-22m","meta-llama/llama-prompt-guard-2-86m","allam-2-7b","llama-3.3-70b-versatile","whisper-large-v3-turbo","llama-3.1-8b-instant","whisper-large-v3"],"key":"gsk_...","doc":"https://console.groq.com/docs"},
+{"id":"openrouter","name":"OpenRouter","cat":"host","api":"openai","base":"https://openrouter.ai/api/v1","models":["amazon/ergo-1.0","scaledown/toolcall:free","stepfun/step-5","~google/gemini-carbon-latest","~google/gemini-hydrogen-latest","~google/gemini-neon-latest","~moonshotai/kimi-pro-latest","inclusionai/ling-3.2-air","upstage/solar-mini-4-5","upstage/solar-pro-4-contributor","z-ai/glm-5.4","radixark/daisyrose-27b","thinkingmachines/inkling-2-mini","inclusionai/lingsante-3.1-air-vl","google/gemini-4-neon","openai/gpt-6.2-astra","openai/gpt-6.2-astra-pro","openai/gpt-6.2-sol","openai/gpt-6.2-sol-pro","qwen/qwen4-max","tencent/hy4-flash","google/gemini-4-hydrogen","baidu/ernie-5.5-flash-preview:free","baidu/ernie-light-dt-1.0-intl","google/gemini-4-carbon","anthropic/claude-fable-5.2","meta/muse-ember","liquid/lfm-3-1.7b","liquid/lfm-3-1.7b:free","google/gemini-omni-1.2-flash"],"key":"OPENROUTER_API_KEY","doc":"https://openrouter.ai/models"},
+{"id":"nvidia","name":"Nvidia","cat":"host","api":"openai","base":"https://integrate.api.nvidia.com/v1","models":["moonshotai/kimi-k3.1-pro","nvidia/nemotron-3.5-bolt-e4b","minimaxai/minimax-m3.1-flash","nvidia/nemotron-3.5-super-vl-120b-a12b","mistralai/mistral-large-4-1t-a52b","stepfun-ai/step-5-preview","z-ai/glm-5.3-flash","nvidia/nemotron-3.5-lightning-30b-a3b","nvidia/riva-translate-4b-instruct-v2","nvidia/ising-calibration-1.5-31b","poolside/laguna-xs-2.1","nvidia/nemotron-3-ultra-550b-a55b","nvidia/nemotron-3.5-content-safety","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning","nvidia/active-speaker-detection","nvidia/synthetic-video-detector","black-forest-labs/flux_2-klein-4b","nvidia/streampetr","nvidia/llama-3.1-nemotron-safety-guard-8b-v3","qwen/qwen-image-edit","qwen/qwen-image","black-forest-labs/flux_1-kontext-dev","nvidia/magpie-tts-zeroshot","nvidia/bevformer","nvidia/sparsedrive","nvidia/studiovoice","black-forest-labs/flux_1-schnell","black-forest-labs/flux.1-dev","google/google-paligemma","openai/whisper-large-v3"],"key":"NVIDIA_API_KEY","doc":"https://docs.api.nvidia.com/nim/"},
+{"id":"huggingface","name":"Hugging Face","cat":"host","api":"openai","base":"https://router.huggingface.co/v1","models":["Amazon-FMR/Ergo","thinkingmachines/Inkling-2-Mini","inclusionAI/LingSante-3.1-air-VL","RadixArk/DaisyRose-27B","tencent/Hy4-flash","thinkingmachines/Inkling-2-Small","tencent/Hy4","moonshotai/Kimi-K3.1-Pro","MiniMaxAI/MiniMax-M3.1-Flash","deepseek-ai/DeepSeek-V4.1-Flash-1017","meta-models/Muse-Spark-Open-816B-A42B","nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16","LiquidAI/LFM2.5-24B-A2B","mistralai/Mistral-Large-4-1T-A52B","reflection/Beam-1.0-501B-A23B","XiaomiMiMo/MiMo-V2.6-Flash-RL","XiaomiMiMo/MiMo-V2.6-Pro-RL","deepseek-ai/DeepSeek-V4.1-Flash","inclusionAI/Ling-3.0-flash-VL","zai-org/GLM-5.3-Flash","ibm-granite/granite-4.2-8b","deepseek-ai/DeepSeek-V4-Flash-Vision-Exp","Qwen/Qwen3.8-27B","zai-org/GLM-5.3","deepseek-ai/DeepSeek-V4-Pro-0813","Qwen/Qwen3.8-2.4T-A95B","nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16","meta-models/Muse-Glimmer-30B","deepseek-ai/DeepSeek-V4-Flash-0731","thinkingmachines/Inkling-Small"],"key":"HF_TOKEN","doc":"https://huggingface.co/docs/inference-providers"},
+{"id":"cerebras","name":"Cerebras","cat":"host","api":"openai","base":"https://api.cerebras.ai/v1","models":["qwen-3.8-27b","gpt-oss-120b"],"key":"csk-...","doc":"https://inference-docs.cerebras.ai"},
+{"id":"sambanova","name":"SambaNova","cat":"host","api":"openai","base":"https://api.sambanova.ai/v1","models":["MiniMax-M3.1-Flash","GLM-5.3","gemma-4-31B-it","gpt-oss-120b"],"key":"SAMBANOVA_API_KEY","doc":"https://docs.sambanova.ai/cloud/docs/get-started/supported-models"},
+{"id":"nebius","name":"Nebius Token Factory","cat":"host","api":"openai","base":"https://api.tokenfactory.nebius.com/v1","models":["zai-org/GLM-5.4","thinkingmachines/Inkling-2-Small","moonshotai/Kimi-K3.1-Pro","MiniMaxAI/MiniMax-M3.1-Flash","deepseek-ai/DeepSeek-V4.1-Flash-1017","deepseek-ai/DeepSeek-V4.1-Flash-1017-fast","meta-models/muse-spark-open","nvidia/Nemotron-3.5-Super-VL","reflection/beam","zai-org/GLM-5.3-Flash","Qwen/Qwen3.8-27B","zai-org/GLM-5.3","deepseek-ai/DeepSeek-V4-Pro-0813","nvidia/Nemotron-3_5-Lightning","moonshotai/Kimi-K3","zai-org/GLM-5.2","nvidia/Nemotron-3-Ultra-550b-a55b","MiniMaxAI/MiniMax-M3","nvidia/nemotron-3-super-120b-a12b","nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B","NousResearch/Hermes-4-405B","openai/gpt-oss-120b","Qwen/Qwen3-30B-A3B-Instruct-2507","Qwen/Qwen3-Embedding-8B","google/gemma-3-27b-it"],"key":"NEBIUS_API_KEY","doc":"https://docs.tokenfactory.nebius.com/"},
+{"id":"novita-ai","name":"Novita AI","cat":"host","api":"openai","base":"https://api.novita.ai/openai","models":["openai/gpt-6.2-astra","openai/gpt-6.2-sol","qwen/qwen4-max","tencent/hy4-flash","tencent/hy4","openai/gpt-6.1-terra","moonshotai/kimi-k3.1-pro","moonshotai/kimi-k3.1-pro-highspeed","minimax/minimax-m3.1-flash","deepseek/deepseek-v4.1-flash-1017","inclusionai/ling-3.1-flash","xiaomimimo/mimo-v2.6-flash","xiaomimimo/mimo-v2.6-pro","stepfun/step-5-preview","deepseek/deepseek-v4.1-flash","inclusionai/ling-3.0-flash-vl","inclusionai/ling-3.0-flash-sante","tencent/hy4-preview","inclusionai/ling-3.0-flash-fin","qwen/qwen3.8-flash","zai-org/glm-5.3-flash","zai-org/glm-5.3-flashX","qwen/qwen3.8-27b","zai-org/glm-5.3","deepseek/deepseek-v4-pro-0813","qwen/qwen3.8-2.4t-a95b","qwen/qwen3.8-max","deepseek/deepseek-v4-flash-0731","inclusionai/ling-3.0-flash","mindai/macaron-v1-tall"],"key":"NOVITA_API_KEY","doc":"https://novita.ai/docs/guides/introduction"},
+{"id":"baseten","name":"Baseten","cat":"host","api":"openai","base":"https://inference.baseten.co/v1","models":["moonshotai/Kimi-K3.1-Pro","deepseek-ai/DeepSeek-V4.1-Flash-1017","deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast","meta-models/muse-spark-open","nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B","reflection/Beam-1.0","deepseek-ai/DeepSeek-V4.1-Flash","deepseek-ai/DeepSeek-V4.1-Flash-Fast","zai-org/GLM-5.3-Flash","zai-org/GLM-5.3","zai-org/GLM-5.3-Fast","deepseek-ai/DeepSeek-V4-Pro-0813","deepseek-ai/DeepSeek-V4-Flash-0731","moonshotai/Kimi-K3","zai-org/GLM-5.2","zai-org/GLM-5.2-Fast","nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B","openai/gpt-oss-120b"],"key":"BASETEN_API_KEY","doc":"https://docs.baseten.co/inference/model-apis/overview"},
+{"id":"modal","name":"Modal","cat":"host","api":"openai","base":"https://inference.us-west.modal.direct/v1","models":["moonshotai/Kimi-K3.1-Pro","meta-models/Muse-Spark-Open-816B-A42B","deepseek-ai/DeepSeek-V4.1-Flash","nvidia/GLM-5.3-Flash-NVFP4","zai-org/GLM-5.3-Flash","zai-org/GLM-5.3","Qwen/Qwen3.8-2.4T-A95B","Qwen/Qwen3.8-Max-VL-Thinking","moonshotai/Kimi-K3","thinkingmachines/Inkling-NVFP4"],"key":"MODAL_PROXY_TOKEN","doc":"https://modal.com/docs/guide/endpoints"},
+{"id":"digitalocean","name":"DigitalOcean","cat":"host","api":"openai","base":"https://inference.do-ai.run/v1","models":["openai-gpt-6.2-astra","openai-gpt-6.2-sol","anthropic-claude-fable-5.2","openai-gpt-6.1-terra","kimi-k3.1-pro","reflection-beam","minimax-m3.1-flash","deepseek-v4.1-flash-1017","nemotron-3.5-super-vl","anthropic-claude-5.5-haiku","openai-gpt-6-1-sol","anthropic-claude-sonnet-5.5","anthropic-claude-opus-5.5","openai-gpt-6-luna","openai-gpt-6-sol","deepseek-v4.1-flash","openai-gpt-6-astra","anthropic-claude-fable-5.1","glm-5.3-flash","glm-5.3","deepseek-v4-pro-0813","qwen3.8-max","deepseek-v4-flash-0731","anthropic-claude-opus-5","kimi-k3","openai-gpt-5.6-luna","openai-gpt-5.6-sol","openai-gpt-5.6-terra","anthropic-claude-5-sonnet","glm-5.2"],"key":"DIGITALOCEAN_ACCESS_TOKEN","doc":"https://docs.digitalocean.com/products/gradient-ai-platform/details/models/"},
+{"id":"scaleway","name":"Scaleway","cat":"host","api":"openai","base":"https://api.scaleway.ai/v1","models":["deepseek-v4.1-flash-1017","lightonocr-3-0.8b","glm-5.3","qwen3.8-27b","deepseek-v4-flash-0731","glm-5.2","mistral-medium-3.5-128b","qwen3.6-35b-a3b","gemma-4-26b-a4b-it","qwen3.5-397b-a17b","gpt-oss-120b","qwen3-235b-a22b-instruct-2507","mistral-small-3.2-24b-instruct-2506","qwen3-embedding-8b","llama-3.3-70b-instruct","bge-multilingual-gemma2","whisper-large-v3"],"key":"SCALEWAY_API_KEY","doc":"https://www.scaleway.com/en/docs/generative-apis/"},
+{"id":"ovhcloud","name":"OVHcloud AI Endpoints","cat":"host","api":"openai","base":"https://oai.endpoints.kepler.ai.cloud.ovh.net/v1","models":["olala-v1.0-translate","qwen3-vl-30b-a3b","deepseek-v4.1-flash-1017","qwen3.8-27b","laguna-xs-2.1","nemotron3-omni-30b","qwen3.6-27b","qwen3.6-35b-a3b","gemma-4-26b-a4b","qwen3.5-9b","qwen3.5-397b-a17b","qwen3guard-gen-0.6b","qwen3guard-gen-8b","nemotron3-nano-30b","gpt-oss-120b","gpt-oss-20b","mistral-small-3.2-24b-instruct-2506","qwen2.5-vl-72b-instruct","meta-llama-3_3-70b-instruct"],"key":"OVHCLOUD_API_KEY","doc":"https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//"},
+{"id":"chutes","name":"Chutes","cat":"host","api":"openai","base":"https://llm.chutes.ai/v1","models":["OpenUncensored/Inkling-2-Mini-Uncensored-TEE","Qwen/Qwen4-Max","moonshotai/Kimi-K2.7-Code","Qwen/Qwen3.8-2.4T-A95B","zai-org/GLM-5.2-Fast","zai-org/GLM-5.3","dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE","deepseek-ai/DeepSeek-V4.1-Flash-1017","deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE","Qwen/Qwen3.8-Max-0902","dealignai/GLM-5.3-Flash-UNCENSORED-TEE","orcarouter/Qwen3.8-27B-Uncensored-TEE","Qwen/Qwen3.8-27B-TEE","deepseek-ai/DeepSeek-V4-Pro-0813","deepseek-ai/DeepSeek-V4-Flash-0731-TEE","moonshotai/Kimi-K3-TEE","zai-org/GLM-5.2-TEE","Qwen/Qwen3.6-27B-TEE","moonshotai/Kimi-K2.6-TEE","zai-org/GLM-5.1-TEE","coder3101/gemma-4-31B-it-heretic-TEE","google/gemma-4-31B-turbo-TEE","Qwen/Qwen3.5-27B-TEE","Qwen/Qwen3.5-397B-A17B-TEE","deepseek-ai/DeepSeek-V3.2-TEE"],"key":"CHUTES_API_KEY","doc":"https://llm.chutes.ai/v1/models"},
+{"id":"friendli","name":"Friendli","cat":"host","api":"openai","base":"https://api.friendli.ai/serverless/v1","models":["zai-org/GLM-5.3-Flash","zai-org/GLM-5.3","zai-org/GLM-5.2","google/gemma-4-31B-it"],"key":"FRIENDLI_TOKEN","doc":"https://friendli.ai/docs/guides/serverless_endpoints/introduction"},
+{"id":"hyperbolic","name":"Hyperbolic","cat":"host","api":"openai","base":"https://api.hyperbolic.xyz/v1","models":["meta-llama/Llama-3.3-70B-Instruct","deepseek-ai/DeepSeek-V3","Qwen/Qwen2.5-72B-Instruct","meta-llama/Llama-3.1-8B-Instruct"],"key":"...","doc":"https://docs.hyperbolic.xyz"},
+{"id":"lambda","name":"Lambda Inference","cat":"host","api":"openai","base":"https://api.lambdalabs.com/v1","models":["llama3.3-70b-instruct-fp8","deepseek-v3-0324","qwen25-coder-32b-instruct","llama3.1-8b-instruct"],"key":"...","doc":"https://docs.lambdalabs.com"},
+{"id":"anyscale","name":"Anyscale Endpoints","cat":"host","api":"openai","base":"https://api.endpoints.anyscale.com/v1","models":["meta-llama/Meta-Llama-3.1-70B-Instruct","meta-llama/Meta-Llama-3.1-8B-Instruct","mistralai/Mixtral-8x7B-Instruct-v0.1"],"key":"...","doc":"https://docs.anyscale.com"},
+{"id":"arcee","name":"Arcee","cat":"host","api":"openai","base":"https://api.arcee.ai/api/v1","models":["deepseek/deepseek-v4.1-flash-1017","deepseek/deepseek-v4.1-flash","zai-org/glm-5.3-flash","zai-org/glm-5.3","deepseek/deepseek-v4-pro-0813","deepseek/deepseek-v4-flash-latest","thinkingmachines/inkling-small","moonshotai/kimi-k3","zai-org/glm-5.2","deepseek/deepseek-v4-pro","trinity-large-thinking"],"key":"ARCEE_API_KEY","doc":"https://docs.arcee.ai"},
+{"id":"liquid","name":"Liquid Inference","cat":"host","api":"openai","base":"https://router.inference.ai.exchange/v1","models":["kimi-k3.1-pro","liquid.auto","deepseek-v4.1-flash-1017","deepseek-v4.1-flash","glm-5.3-flash","glm-5.3","qwen3.8-27b","kimi-k3"],"key":"LIQUID_API_KEY","doc":"https://liquidinference.ai/docs"},
+{"id":"inception","name":"Inception","cat":"host","api":"openai","base":"https://api.inceptionlabs.ai/v1/","models":["mercury-3","mercury-2.5","mercury-edit-2","mercury-2"],"key":"INCEPTION_API_KEY","doc":"https://docs.inceptionlabs.ai/get-started/models"},
+{"id":"longcat","name":"LongCat","cat":"host","api":"openai","base":"https://api.longcat.chat/openai","models":["LongCat-2.5","LongCat-2.0"],"key":"LONGCAT_API_KEY","doc":"https://longcat.chat/platform/docs/"},
+{"id":"qiniu-ai","name":"Qiniu","cat":"host","api":"openai","base":"https://api.qnaigc.com/v1","models":["qwen3.5-397b-a17b","doubao-seed-2.0-code","doubao-seed-2.0-lite","doubao-seed-2.0-mini","doubao-seed-2.0-pro","minimax/minimax-m2.5-highspeed","minimax/minimax-m2.5","z-ai/glm-5","qwen3-vl-30b-a3b-thinking","meituan/longcat-flash-lite","qwen3-30b-a3b-thinking-2507","moonshotai/kimi-k2.5","kling-v2-6","minimax/minimax-m2.1","z-ai/glm-4.7","deepseek/deepseek-v3.2-251201","moonshotai/kimi-k2-thinking","minimax/minimax-m2","doubao-seed-1.6","z-ai/glm-4.6","deepseek/deepseek-v3.2-exp-thinking","qwen3-max","qwen3-max-preview","qwen3-next-80b-a3b-instruct","qwen3-next-80b-a3b-thinking","doubao-seed-1.6-flash","deepseek-v3.1","doubao-seed-1.6-thinking","doubao-1.5-pro-32k","doubao-1.5-vision-pro"],"key":"QINIU_API_KEY","doc":"https://developer.qiniu.com/aitokenapi"},
+{"id":"xiaomi","name":"Xiaomi","cat":"host","api":"openai","base":"https://api.xiaomimimo.com/v1","models":["mimo-v2.6-flash","mimo-v2.6-pro","mimo-v2.6-pro-ultraspeed"],"key":"XIAOMI_API_KEY","doc":"https://platform.xiaomimimo.com/#/docs"},
+{"id":"poolside","name":"Poolside","cat":"host","api":"openai","base":"https://inference.poolside.ai/v1","models":["poolside/laguna-s-2.1","poolside/laguna-xs-2.1","poolside/laguna-m.1"],"key":"POOLSIDE_API_KEY","doc":"https://platform.poolside.ai"},
+{"id":"sakana","name":"Sakana AI","cat":"host","api":"openai","base":"https://api.sakana.ai/v1","models":["sakana-namazu","fugu","fugu-ultra","fugu-ultra-20260615"],"key":"SAKANA_API_KEY","doc":"https://console.sakana.ai/models"},
+{"id":"thinkingmachines","name":"Thinking Machines","cat":"host","api":"anthropic","base":"https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api/v1","models":["thinkingmachines/Inkling-2-Mini","thinkingmachines/Inkling-2-Mini:peft:262144","thinkingmachines/Inkling-2-Small","thinkingmachines/Inkling-2-Small:peft:262144","moonshotai/Kimi-K3.1-Pro:peft:262144","deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144","nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16","nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16:peft:262144","deepseek-ai/DeepSeek-V4.1-Flash:peft:262144","zai-org/GLM-5.3-Flash:peft:262144","Qwen/Qwen3.8-27B","Qwen/Qwen3.8-27B:peft:262144","zai-org/GLM-5.3:peft:262144","nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16","nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144","thinkingmachines/Inkling-Small","thinkingmachines/Inkling-Small:peft:262144","thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4","thinkingmachines/Inkling","thinkingmachines/Inkling:peft:262144","thinkingmachines/Inkling:peft:262144:sampling-nvfp4","nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16","nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16:peft:262144","moonshotai/Kimi-K2.6","moonshotai/Kimi-K2.6:peft:131072","Qwen/Qwen3.6-35B-A3B","Qwen/Qwen3.6-35B-A3B:peft:262144","nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16","nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16:peft:262144","Qwen/Qwen3.5-4B"],"key":"TINKER_API_KEY","doc":"https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"},
+{"id":"github","name":"GitHub Models","cat":"host","api":"openai","base":"https://models.github.ai/inference","models":["openai/gpt-4.1","openai/gpt-4.1-mini","openai/gpt-4o","openai/gpt-4o-mini","openai/o3","openai/o4-mini","meta/Llama-3.3-70B-Instruct","deepseek/DeepSeek-R1"],"key":"github_pat_...","doc":"https://docs.github.com/en/github-models"},
+{"id":"anyapi","name":"AnyAPI","cat":"host","api":"openai","base":"https://api.anyapi.ai/v1","models":["deepseek/deepseek-v4-flash","deepseek/deepseek-v4-pro","xai/grok-4.3","anthropic/claude-opus-4-7","openai/gpt-5.4","anthropic/claude-sonnet-4-6","anthropic/claude-opus-4-6","google/gemini-3-flash-preview","openai/gpt-5.2","mistralai/devstral-2512","mistralai/mistral-large-2512","deepseek/deepseek-chat","deepseek/deepseek-r1","google/gemini-3-pro-preview","openai/gpt-5.1","anthropic/claude-haiku-4-5","anthropic/claude-sonnet-4-5","openai/gpt-5","openai/gpt-5-mini","google/gemini-2.5-flash-lite","google/gemini-2.5-flash","google/gemini-2.5-pro","openai/o3","openai/o4-mini","openai/gpt-4.1","openai/gpt-4.1-mini","openai/o3-mini","cohere/command-r-plus-08-2024","perplexity/sonar-pro","perplexity/sonar-reasoning-pro"],"key":"ANYAPI_API_KEY","doc":"https://docs.anyapi.ai"},
+{"id":"cortecs","name":"Cortecs","cat":"host","api":"openai","base":"https://api.cortecs.ai/v1","models":["gemini-4-neon","gpt-6.2-astra","gpt-6.2-sol","gemini-4-hydrogen","gemini-4-carbon","inkling-2-small","gpt-6.1-terra","kimi-k3.1-pro","minimax-m3.1-flash","deepseek-v4.1-flash-1017","nemotron-3.5-super-vl","gemini-4-argon","claude-haiku-5.5","mistral-large-4-0","kolibri-1","gpt-6.1-sol","claude-sonnet-5.5","claude-opus-5.5","gpt-6-luna","gpt-6-sol","deepseek-v4.1-flash","gpt-6-astra","gemini-3.8-flash","glm-5.3-flash","glm-5.3","qwen3.8-27b","deepseek-v4-pro-0813","gemini-3.7-flash","qwen3.8-2.4t-a95b","deepseek-v4-flash-0731"],"key":"CORTECS_API_KEY","doc":"https://api.cortecs.ai/v1/models"},
+{"id":"crusoe","name":"Crusoe","cat":"host","api":"openai","base":"https://api.inference.crusoecloud.com/v1","models":["deepseek-ai/DeepSeek-V4.1-Flash","nvidia/NVIDIA-Nemotron-3.5-Super-VL","zai-org/GLM-5.3","zai/GLM-5.2","nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B","moonshotai/Kimi-K2.6","zai/GLM-5.1","google/gemma-4-31b-it","nvidia/NVIDIA-Nemotron-3-Super-120B-A12B","nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B","openai/gpt-oss-120b","Qwen/Qwen3-235B-A22B-Instruct-2507","deepseek-ai/DeepSeek-V3-0324","meta-llama/Llama-3.3-70B-Instruct"],"key":"CRUSOE_API_KEY","doc":"https://docs.crusoe.ai/serverless-inference/overview/index.html"},
+{"id":"fastrouter","name":"FastRouter","cat":"host","api":"openai","base":"https://go.fastrouter.ai/api/v1","models":["anthropic/claude-sonnet-5.5","anthropic/claude-opus-5.5","openai/gpt-6-luna","openai/gpt-6-sol","x-ai/grok-4.7","openai/gpt-6-astra","z-ai/glm-5.3-flash","x-ai/grok-4.6","anthropic/claude-opus-5","openai/gpt-5.6-sol","anthropic/claude-sonnet-5","anthropic/claude-fable-5","anthropic/claude-opus-4.8","google/gemini-3.5-flash","deepseek/deepseek-v4-pro","openai/gpt-5.5","openai/gpt-5.5-pro","openai/gpt-image-2","moonshotai/kimi-k2.6","x-ai/grok-4.3","anthropic/claude-opus-4.7","x-ai/grok-build-0.1","z-ai/glm-5.1","google/gemma-4-31b-it","minimax/minimax-m2.7","minimax/minimax-m2.7-highspeed","openai/gpt-5.4-mini","openai/gpt-5.4-nano","openai/gpt-5.4","google/gemini-3.1-flash-image-preview"],"key":"FASTROUTER_API_KEY","doc":"https://fastrouter.ai/models"},
+{"id":"gmicloud","name":"GMI Cloud","cat":"host","api":"openai","base":"https://api.gmi-serving.com/v1","models":["Qwen/Qwen3.8-Flash","Qwen/Qwen3.8-Max","zai-org/GLM-5.2-FP8","moonshotai/kimi-k2.7-code-highspeed","MiniMaxAI/MiniMax-M3","anthropic/claude-opus-4.8","Qwen/Qwen3.7-Max","deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4-Pro","openai/gpt-5.5","moonshotai/Kimi-K2.6","anthropic/claude-opus-4.7","zai-org/GLM-5.1-FP8","MiniMaxAI/MiniMax-M2.7","anthropic/claude-sonnet-4.6","zai-org/GLM-5-FP8","anthropic/claude-opus-4.6"],"key":"GMICLOUD_API_KEY","doc":"https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference"},
+{"id":"infomaniak","name":"Infomaniak","cat":"host","api":"openai","base":"https://api.infomaniak.com/2/ai/${INFOMANIAK_PRODUCT_ID}/openai/v1","models":["swiss-ai/Apertus-v1.5-70B","moonshotai/Kimi-K2.6","google/gemma-4-31B-it","mistralai/Mistral-Small-4-119B-2603","Qwen/Qwen3.5-122B-A10B-FP8","Qwen/Qwen3.5-397B-A17B-FP8","nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8","mistralai/Ministral-3-14B-Instruct-2512","bge_multilingual_gemma2","mini_lm_l12_v2"],"key":"INFOMANIAK_API_KEY","doc":"https://www.infomaniak.com/en/hosting/ai-services/open-source-models"},
+{"id":"jiekou","name":"Jiekou.AI","cat":"host","api":"openai","base":"https://api.jiekou.ai/openai","models":["claude-opus-4-6","qwen/qwen3-coder-next","moonshotai/kimi-k2.5","zai-org/glm-4.7-flash","grok-4-0709","minimax/minimax-m2.1","zai-org/glm-4.7","gemini-3-flash-preview","xiaomimimo/mimo-v2-flash","gpt-5.2","gpt-5.2-codex","gpt-5.2-pro","claude-opus-4-5-20251101","grok-4-1-fast-non-reasoning","grok-4-1-fast-reasoning","gpt-5.1","gpt-5.1-codex","gpt-5.1-codex-mini","claude-haiku-4-5-20251001","gpt-5-pro","claude-sonnet-4-5-20250929","moonshotai/kimi-k2-0905","qwen/qwen3-next-80b-a3b-instruct","qwen/qwen3-next-80b-a3b-thinking","grok-code-fast-1","zai-org/glm-4.5v","gpt-5-mini","gpt-5-nano","zai-org/glm-4.5","qwen/qwen3-235b-a22b-thinking-2507"],"key":"JIEKOU_API_KEY","doc":"https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev"},
+{"id":"kimi-code-plan-global","name":"Kimi For Coding (kimi.ai)","cat":"host","api":"openai","base":"https://api.kimi.ai/coding/v1","models":["k3.1-pro","k3.1-pro-highspeed","kimi-for-coding","k3","k3-256k","kimi-for-coding-highspeed"],"key":"KIMI_API_KEY","doc":"https://www.kimi.com/code/docs/en/kimi-code/models.html"},
+{"id":"nearai","name":"NEAR AI Cloud","cat":"host","api":"openai","base":"https://cloud-api.near.ai/v1","models":["openai/gpt-6.2-astra","openai/gpt-6.2-sol","anthropic/claude-fable-5-2","deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated","Qwen/Qwen3.8-27B-abliterated","moonshotai/kimi-k3.1-pro","deepseek-ai/DeepSeek-V4.1-Flash-1017","deepseek/deepseek-v4.1-flash-1017","anthropic/claude-haiku-5-5","openai/gpt-6.1-sol","anthropic/claude-sonnet-5-5","anthropic/claude-opus-5-5","openai/gpt-6-luna","openai/gpt-6-sol","x-ai/grok-4.7","openai/gpt-6-astra","google/gemini-3.8-flash","anthropic/claude-fable-5-1","z-ai/glm-5.3-flash","Qwen/Qwen3.8-27B","z-ai/glm-5.3","x-ai/grok-4.6","anthropic/claude-opus-5","moonshotai/kimi-k3","openai/gpt-5.6-luna","openai/gpt-5.6-sol","anthropic/claude-sonnet-5","anthropic/claude-fable-5","anthropic/claude-opus-4-8","google/gemini-3.5-flash"],"key":"NEARAI_API_KEY","doc":"https://docs.near.ai/"},
+{"id":"opper","name":"Opper","cat":"host","api":"openai","base":"https://api.opper.ai/v3/compat","models":["gpt-6-luna","gpt-6-astra","gemini-3.8-flash","muse-spark-1.3","claude-fable-5-1","glm-5.3-flash","glm-5.3","qwen3.8-27b","gemini-3.7-flash","grok-4.6","qwen3.8-2.4t-a95b","muse-spark-1.2","qwen3.8-max","claude-opus-5","gemini-3.5-flash-lite","kimi-k3","gpt-5.6-luna","gpt-5.6-sol","gpt-5.6-terra","grok-4.5","claude-sonnet-5","glm-5.2","claude-fable-5","minimax-m3","claude-opus-4-8","gemini-3.5-flash","deepseek-v4-flash","deepseek-v4-pro","gpt-5.5","gpt-5.5-pro"],"key":"OPPER_API_KEY","doc":"https://opper.ai/models"},
+{"id":"orcarouter","name":"OrcaRouter","cat":"host","api":"openai","base":"https://api.orcarouter.ai/v1","models":["z-ai/glm-5.4","thinkingmachines/inkling-2-mini","openai/gpt-6.2-astra","openai/gpt-6.2-sol","qwen/qwen4-max","tencent/hy4-flash","google/gemini-4-carbon","anthropic/claude-fable-5.2","tencent/hy4","openai/gpt-6.1-terra","kimi/kimi-k3.1-pro","minimax/minimax-m3.1-flash","deepseek/deepseek-v4.1-flash-1017","google/gemini-4-argon","openai/gpt-6.1-sol","anthropic/claude-sonnet-5.5","anthropic/claude-opus-5.5","openai/gpt-6-luna","openai/gpt-6-sol","xiaomi/mimo-v2.6-flash","xiaomi/mimo-v2.6-pro","grok/grok-4.7","deepseek/deepseek-v4.1-flash","openai/gpt-6-astra","google/gemini-3.8-flash","qwen/qwen3.8-max-0902","anthropic/claude-fable-5.1","orcarouter/free","qwen/qwen3.8-flash","z-ai/glm-5.3-flash"],"key":"ORCAROUTER_API_KEY","doc":"https://docs.orcarouter.ai"},
+{"id":"phala","name":"Phala","cat":"host","api":"openai","base":"https://inference.phala.com/v1","models":["deepseek/deepseek-v4.1-flash-1017","z-ai/glm-5.3-flash","qwen/qwen3.8-27b","z-ai/glm-5.3","deepseek/deepseek-v4-flash-0731","moonshotai/kimi-k3","z-ai/glm-5.2","qwen/qwen3.6-27b","moonshotai/kimi-k2.6","qwen/qwen3.6-35b-a3b","z-ai/glm-5.1","google/gemma-4-31b-it","qwen/qwen3.5-27b","qwen/qwen3.5-397b-a17b","deepseek/deepseek-v3.2","qwen/qwen3-vl-30b-a3b-instruct","openai/gpt-oss-120b","meta-llama/llama-3.3-70b-instruct","qwen/qwen-2.5-7b-instruct"],"key":"PHALA_AI_API_KEY","doc":"https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api"},
+{"id":"vultr","name":"Vultr","cat":"host","api":"openai","base":"https://api.vultrinference.com/v1","models":["mimo-v2.6-flash-rl","mimo-v2.6-pro-rl","deepseek-v4.1-flash","qwen3.8-flash-next","glm-5.3-flash","glm-5.3","qwen3.8-27b","nemotron-3.5-content-safety","nemotron-3-nano-omni-30b-a3b-reasoning"],"key":"VULTR_API_KEY","doc":"https://api.vultrinference.com/"},
+{"id":"zenmux","name":"ZenMux","cat":"host","api":"openai","base":"https://zenmux.ai/api/v1","models":["minimax/minimax-m3.1-flash","anthropic/claude-opus-5.5","openai/gpt-6-sol","xiaomi/mimo-v2.6-pro","x-ai/grok-voice-stt-1.0","deepseek/deepseek-v4.1-flash","openai/gpt-6-astra","anthropic/claude-fable-5.1","z-ai/glm-5.3-flash","z-ai/glm-5.3-flashx","z-ai/glm-5.3","x-ai/grok-4.6","x-ai/grok-imagine-image-2.0","moonshotai/kimi-k3","openai/gpt-5.6-luna","openai/gpt-5.6-sol","openai/gpt-5.6-terra","x-ai/grok-4.5","anthropic/claude-sonnet-5","z-ai/glm-5.2","moonshotai/kimi-k2.7-code","moonshotai/kimi-k2.7-code-highspeed","anthropic/claude-fable-5","qwen/qwen3.7-plus","minimax/minimax-m3","stepfun/step-3.7-flash","anthropic/claude-opus-4.8","qwen/qwen3.7-max","google/gemini-3.5-flash","google/gemini-3.1-flash-lite"],"key":"ZENMUX_API_KEY","doc":"https://docs.zenmux.ai"},
+{"id":"alibaba","name":"Alibaba","cat":"asia","api":"openai","base":"https://dashscope-intl.aliyuncs.com/compatible-mode/v1","models":["qwen4-max","kimi-k3.1-pro","kimi-k3.1-pro-prime","mindlab/macaron-v1.1-coding-venti","mindlab/macaron-v1.1-venti","mindlab/macaron-v1.1-venti-pro","qwen3.8-omni-flash","qwen3.8-flash","glm-5.3-prime","ZHIPU/GLM-5.3","qwen3.8-max","deepseek-v4-flash-0731","mindlab/macaron-v1-tall","kimi-k3","kimi/kimi-k3","qwen3.7-flash","glm-5.2","ZHIPU/GLM-5.2","qwen3.7-plus","qwen3.7-max","qwen3.6-flash","qwen3.6-27b","qwen3.6-35b-a3b","qwen3.6-plus","qwen3.5-omni-flash","qwen3.5-omni-plus","qwen3.5-122b-a10b","qwen3.5-27b","qwen3.5-35b-a3b","qwen3.5-flash"],"key":"DASHSCOPE_API_KEY","doc":"https://www.alibabacloud.com/help/en/model-studio/models"},
+{"id":"alibaba-cn","name":"Alibaba (China)","cat":"asia","api":"openai","base":"https://dashscope.aliyuncs.com/compatible-mode/v1","models":["qwen4-max","kimi-k3.1-pro","kimi-k3.1-pro-prime","kimi/kimi-k3.1-pro-highspeed","MiniMax/MiniMax-M3.1-Flash","antdigital/Ling-3.1-flash","xiaomi/mimo-v2.6-pro-ultraspeed","qwen3.8-omni-flash","deepseek-v4.1-flash","qwen3.8-flash","ZHIPU/GLM-5.3-Flash","glm-5.3","glm-5.3-prime","qwen3.8-max","deepseek-v4-flash-0731","kimi-k3","qwen3.7-flash","glm-5.2","qwen3.7-plus","MiniMax/MiniMax-M3","stepfun/step-3.7-flash","qwen3.7-max","qwen3.6-flash","deepseek-v4-pro","qwen3.6-27b","kimi-k2.6","qwen3.6-35b-a3b","glm-5.1","qwen3.6-plus","MiniMax/MiniMax-M2.7"],"key":"DASHSCOPE_API_KEY","doc":"https://www.alibabacloud.com/help/en/model-studio/models"},
+{"id":"moonshotai","name":"Moonshot AI","cat":"asia","api":"openai","base":"https://api.moonshot.ai/v1","models":["kimi-k3.1-pro","kimi-k3.1-pro-highspeed","kimi-k3","kimi-k2.7-code","kimi-k2.7-code-highspeed","kimi-k2.6"],"key":"MOONSHOT_API_KEY","doc":"https://platform.kimi.ai/docs/api/chat"},
+{"id":"moonshotai-cn","name":"Moonshot AI (China)","cat":"asia","api":"openai","base":"https://api.moonshot.cn/v1","models":["kimi-k3.1-pro","kimi-k3.1-pro-highspeed","kimi-k3","kimi-k2.7-code","kimi-k2.7-code-highspeed","kimi-k2.6"],"key":"MOONSHOT_API_KEY","doc":"https://platform.kimi.com/docs/api/chat"},
+{"id":"zhipuai","name":"Zhipu AI","cat":"asia","api":"openai","base":"https://open.bigmodel.cn/api/paas/v4","models":["glm-5.4","glm-5.3-flashx-legal","glm-5.3-flashx","glm-5.3-flash","glm-5.3","glm-5.2","glm-5.1","glm-5v-turbo","glm-5","glm-4.7-flash","glm-4.7-flashx","glm-4.7","glm-4.6v","glm-4.6v-flash","glm-4.6","glm-4.5v","glm-4.5","glm-4.5-air","glm-4.5-flash"],"key":"ZHIPU_API_KEY","doc":"https://docs.bigmodel.cn/cn/guide/start/pricing"},
+{"id":"zai","name":"Z.AI","cat":"asia","api":"openai","base":"https://api.z.ai/api/paas/v4","models":["glm-5.4","glm-5.3-flashx-legal","glm-5.3-flashx","glm-5.3-flash","glm-5.3","glm-5.2","glm-5.1","glm-5v-turbo","glm-5-turbo","glm-5","glm-4.7-flash","glm-4.7-flashx","glm-4.7","glm-4.6v","glm-4.6v-flash","glm-4.6","glm-4.5v","glm-4.5","glm-4.5-air","glm-4.5-flash","glm-4-32b-0414-128k"],"key":"ZHIPU_API_KEY","doc":"https://docs.z.ai/guides/overview/pricing"},
+{"id":"minimax","name":"MiniMax (minimax.io)","cat":"asia","api":"anthropic","base":"https://api.minimax.io/anthropic/v1","models":["MiniMax-M3.1-Flash","MiniMax-M3","MiniMax-M2.7","MiniMax-M2.7-highspeed","MiniMax-M2.5-highspeed","MiniMax-M2.5","MiniMax-M2.1","MiniMax-M2"],"key":"MINIMAX_API_KEY","doc":"https://platform.minimax.io/docs/guides/quickstart"},
+{"id":"minimax-cn","name":"MiniMax (minimax.cn)","cat":"asia","api":"anthropic","base":"https://api.minimax.cn/anthropic/v1","models":["MiniMax-M3.1-Flash","MiniMax-M3","MiniMax-M2.7","MiniMax-M2.7-highspeed","MiniMax-M2.5-highspeed","MiniMax-M2.5","MiniMax-M2.1","MiniMax-M2"],"key":"MINIMAX_API_KEY","doc":"https://platform.minimax.cn/docs/guides/quickstart-preparation"},
+{"id":"stepfun","name":"StepFun (China)","cat":"asia","api":"openai","base":"https://api.stepfun.com/v1","models":["step-5","step-5-preview","step-3.7-flash","stepaudio-2.5-chat","stepaudio-2.5-asr","stepaudio-2.5-tts","step-3.5-flash-2603","step-tts-2","step-3.5-flash","step-1o-turbo-vision"],"key":"STEPFUN_API_KEY","doc":"https://platform.stepfun.com/docs/zh/overview/concept"},
+{"id":"stepfun-ai","name":"StepFun (Global)","cat":"asia","api":"openai","base":"https://api.stepfun.ai/v1","models":["step-5","step-5-preview","step-3.7-flash","stepaudio-2.5-chat","stepaudio-2.5-asr","stepaudio-2.5-tts","step-3.5-flash-2603","step-3.5-flash","step-1o-turbo-vision"],"key":"STEPFUN_API_KEY","doc":"https://platform.stepfun.ai/docs/en/overview/concept"},
+{"id":"sensenova","name":"SenseNova (China)","cat":"asia","api":"openai","base":"https://token.sensenova.cn/v1","models":["deepseek-flash","deepseek-v4-pro","sensenova-6.8-flash-lite","kimi-k3","glm-5.2","deepseek-v4-flash"],"key":"SENSENOVA_API_KEY","doc":"https://platform.sensenova.cn/docs"},
+{"id":"siliconflow","name":"SiliconFlow","cat":"asia","api":"openai","base":"https://api.siliconflow.com/v1","models":["zai-org/GLM-5.3-Flash","deepseek-ai/DeepSeek-V4-Flash-Vision-Exp","zai-org/GLM-5.3","deepseek-ai/DeepSeek-V4-Pro-0813","Qwen/Qwen3.8-2.4T-A95B","deepseek-ai/DeepSeek-V4-Flash-0731","moonshotai/Kimi-K3","tencent/Hy3","meituan-longcat/LongCat-2.0","zai-org/GLM-5.2","moonshotai/Kimi-K2.7-Code","google/gemma-4-12B-it","nex-agi/Nex-N2-Pro","MiniMaxAI/MiniMax-M3","deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4-Pro","Qwen/Qwen3.6-27B","moonshotai/Kimi-K2.6","Qwen/Qwen3.6-35B-A3B","zai-org/GLM-5.1","google/gemma-4-26B-A4B-it","google/gemma-4-31B-it","zai-org/GLM-5V-Turbo","Qwen/Qwen3.5-122B-A10B","Qwen/Qwen3.5-27B","Qwen/Qwen3.5-35B-A3B","Qwen/Qwen3.5-9B","Qwen/Qwen3.5-397B-A17B","MiniMaxAI/MiniMax-M2.5","zai-org/GLM-5"],"key":"SILICONFLOW_API_KEY","doc":"https://cloud.siliconflow.com/models"},
+{"id":"siliconflow-cn","name":"SiliconFlow (China)","cat":"asia","api":"openai","base":"https://api.siliconflow.cn/v1","models":["deepseek-ai/DeepSeek-V4.1-Flash","zai-org/GLM-5.3-Flash","Qwen/Qwen3.8-27B","zai-org/GLM-5.3","meituan-longcat/LongCat-2.0","zai-org/GLM-5.2","moonshotai/Kimi-K2.7-Code","deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4-Pro","Qwen/Qwen3.6-27B","Pro/moonshotai/Kimi-K2.6","Qwen/Qwen3.6-35B-A3B","Qwen/Qwen3.5-4B","Qwen/Qwen3.5-27B","Qwen/Qwen3.5-35B-A3B","Qwen/Qwen3.5-9B","PaddlePaddle/PaddleOCR-VL-1.5","deepseek-ai/DeepSeek-V3.2","Pro/deepseek-ai/DeepSeek-V3.2","Qwen/Qwen3-VL-32B-Instruct","Qwen/Qwen3-VL-32B-Thinking","deepseek-ai/DeepSeek-OCR","Qwen/Qwen3-VL-8B-Instruct","Qwen/Qwen3-VL-30B-A3B-Instruct","deepseek-ai/DeepSeek-V3.1-Terminus","Pro/deepseek-ai/DeepSeek-V3.1-Terminus","inclusionAI/Ling-flash-2.0","ByteDance-Seed/Seed-OSS-36B-Instruct","Qwen/Qwen3-30B-A3B-Instruct-2507","zai-org/GLM-4.5-Air"],"key":"SILICONFLOW_CN_API_KEY","doc":"https://cloud.siliconflow.com/models"},
+{"id":"modelscope","name":"ModelScope","cat":"asia","api":"openai","base":"https://api-inference.modelscope.cn/v1","models":["ZhipuAI/GLM-4.6","Qwen/Qwen3-Coder-30B-A3B-Instruct","Qwen/Qwen3-30B-A3B-Thinking-2507","Qwen/Qwen3-30B-A3B-Instruct-2507","ZhipuAI/GLM-4.5","Qwen/Qwen3-235B-A22B-Thinking-2507","Qwen/Qwen3-235B-A22B-Instruct-2507"],"key":"MODELSCOPE_API_KEY","doc":"https://modelscope.cn/docs/model-service/API-Inference/intro"},
+{"id":"byteplus","name":"BytePlus ModelArk","cat":"asia","api":"openai","base":"https://ark.ap-southeast.bytepluses.com/api/v3","models":["deepseek-v4-1-flash-261017","deepseek-v4-1-flash-economy-261017","deepseek-v4-1-flash-260910","glm-5-3-flash-260828","deepseek-v4-pro-ga-260813","deepseek-v4-flash-ga-260731","dola-seed-2-1-turbo-260628","glm-5-2-260617","deepseek-v4-flash-260425","deepseek-v4-pro-260425","seed-2-0-code-preview-260328","seed-2-0-lite-260428","seed-2-0-mini-260428","seed-2-0-pro-260328"],"key":"BYTEPLUS_API_KEY","doc":"https://docs.byteplus.com/en/docs/ModelArk/1529329"},
+{"id":"volcengine","name":"Volcengine Ark","cat":"asia","api":"openai","base":"https://ark.cn-beijing.volces.com/api/v3","models":["kimi-k3-1-pro-261024","deepseek-v4-1-flash-261017","deepseek-v4-1-flash-economy-261017","doubao-seed-2-1-lite-260915","deepseek-v4-1-flash-260910","glm-5-3-flash-260828","deepseek-v4-pro-ga-260813","deepseek-v4-flash-ga-260731","doubao-seed-2-1-pro-260628","doubao-seed-2-1-pro-260915","doubao-seed-2-1-turbo-260628","doubao-seed-character-260628","doubao-seed-evolving","glm-5-2-260617","doubao-seed-2-0-lite-260428","doubao-seed-2-0-mini-260428","doubao-seed-2-0-pro-260215","doubao-seed-translation-250915"],"key":"ARK_API_KEY","doc":"https://www.volcengine.com/docs/82379/1330310"},
+{"id":"tencent-tokenhub","name":"Tencent TokenHub","cat":"asia","api":"openai","base":"https://tokenhub.tencentmaas.com/v1","models":["hy4-flash","hy4","kimi-k3.1-pro","kimi-k3.1-pro-highspeed","minimax-m3.1-flash","deepseek-v4.1-flash-1017","deepseek/deepseek-flash","mimo-v2.6-flash","mimo-v2.6-pro","step-5-preview","kimi-k2.8-preview","deepseek-v4.1-flash","hy4-preview","glm-5.3-flash","glm-5.3","deepseek-v4-pro-0813","deepseek/deepseek-v4-pro","kimi-k3","hy3","glm-5.2","kimi-k2.7-code","kimi-k2.7-code-highspeed","minimax-m3","deepseek-v4-pro","mimo-v2.5-pro","kimi-k2.6"],"key":"TENCENT_TOKENHUB_API_KEY","doc":"https://cloud.tencent.com/document/product/1823/130050"},
+{"id":"huawei-maas","name":"Huawei Cloud MAAS","cat":"asia","api":"openai","base":"https://api.modelarts-maas.com/openai/v1","models":["deepseek-v4.1-flash-1017","deepseek-v4.1-flash","glm-5.3","openpangu-2.0-pro","openpangu-2.0-flash","glm-5.2","deepseek-v4-flash","glm-5.1"],"key":"MAAS_API_KEY","doc":"https://support.huaweicloud.com/model-call-maas/model-call-021.html"},
+{"id":"sarvam","name":"Sarvam AI","cat":"asia","api":"openai","base":"https://api.sarvam.ai/v2","models":["deepseekv4.1-flash-1017","deepseekv4.1-flash-1017-interactive","glm5.3-flash","glm5.3","gemma4","sarvam-105b","sarvam-105b-conversations"],"key":"SARVAM_API_KEY","doc":"https://docs.sarvam.ai/api/token-factory/models"},
+{"id":"upstage","name":"Upstage","cat":"asia","api":"openai","base":"https://api.upstage.ai/v1/solar","models":["solar-mini4","solar-pro4"],"key":"UPSTAGE_API_KEY","doc":"https://developers.upstage.ai/docs/apis/chat"},
+{"id":"baidu","name":"Baidu ERNIE (Qianfan)","cat":"asia","api":"openai","base":"https://qianfan.baidubce.com/v2","models":["ernie-4.0-8k","ernie-4.0-turbo-8k","ernie-3.5-8k","ernie-speed-128k"],"key":"...","doc":"https://cloud.baidu.com/doc/WENXINWORKSHOP/"},
+{"id":"iflytek","name":"iFlytek Spark","cat":"asia","api":"openai","base":"https://spark-api-open.xf-yun.com/v1","models":["generalv3.5","4.0Ultra","lite","pro-128k","max-32k"],"key":"...","doc":"https://www.xfyun.cn/doc/spark/"},
+{"id":"baichuan","name":"Baichuan AI","cat":"asia","api":"openai","base":"https://api.baichuan-ai.com/v1","models":["Baichuan4","Baichuan3-Turbo","Baichuan3-Turbo-128k"],"key":"...","doc":"https://platform.baichuan-ai.com/docs"},
+{"id":"01ai","name":"01.AI (Yi)","cat":"asia","api":"openai","base":"https://api.lingyiwanwu.com/v1","models":["yi-lightning","yi-large","yi-medium","yi-vision"],"key":"...","doc":"https://platform.lingyiwanwu.com/docs"},
+{"id":"302ai","name":"302.AI","cat":"gateway","api":"openai","base":"https://api.302.ai/v1","models":["kimi-k3.1-pro","MiniMax-M3.1-Flash","gemini-4-argon","claude-haiku-5-5","gpt-6.1-sol","claude-sonnet-5-5","claude-opus-5-5","gpt-6-luna","gpt-6-sol","grok-4.7","deepseek-flash","gpt-6-astra","gemini-3.8-flash","claude-fable-5-1","glm-5.3-flash","qwen3.8-flash","glm-5.3","gemini-3.7-flash","grok-4.6","qwen3.8-max","claude-opus-5","claude-opus-5-thinking","gemini-3.5-flash-lite","gemini-3.6-flash","kimi-k3","gpt-5.6-luna","gpt-5.6-luna-pro","gpt-5.6-sol","gpt-5.6-sol-pro","gpt-5.6-terra"],"key":"302AI_API_KEY","doc":"https://doc.302.ai"},
+{"id":"aimlapi","name":"AI/ML API","cat":"gateway","api":"openai","base":"https://api.aimlapi.com/v1","models":["openai/gpt-6.1-terra","anthropic/claude-haiku-5.5","openai/gpt-6.1-sol","anthropic/claude-sonnet-5.5","perceptron/perceptron-mk1.5","alibaba/qwen3.8-max-prime","anthropic/claude-opus-5.5","openai/gpt-6-luna","openai/gpt-6-sol","unbiased/pareto","stepfun/step-5-preview","sakana/fugu-max","sakana/fugu-ultra-v2","deepseek/deepseek-v4.1-flash","openai/gpt-6-astra","google/gemini-3-8-flash","google/gemini-3.8-flash","meta/muse-spark-1.3","anthropic/claude-fable-5.1","tencent/hy4-preview","alibaba/qwen3.8-flash","z-ai/glm-5.3-flash","deepseek/deepseek-v4-flash-vision-exp","alibaba/qwen3.8-27b","zhipu/glm-5.3","deepseek/deepseek-v4-pro-0813","google/gemini-3.7-flash","google/gemini-flash-latest","alibaba/qwen3.8-2.4t-a95b","meta/muse-glimmer-30b"],"key":"AIMLAPI_API_KEY","doc":"https://docs.aimlapi.com"},
+{"id":"aihubmix","name":"AIHubMix","cat":"gateway","api":"openai","base":"https://aihubmix.com/v1","models":["gemini-4-neon","gpt-6.2-astra","gpt-6.2-sol","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5-2","gpt-6.1-terra","gemini-4-argon","claude-haiku-5-5","gpt-6.1-sol","claude-sonnet-5-5","claude-opus-5-5","gpt-6-luna","gpt-6-sol","mimo-v2.6-flash","mimo-v2.6-pro","mimo-v2.6-pro-ultraspeed","grok-4.7","qwen3.8-omni-flash","step-5-preview","deepseek-v4.1-flash","gpt-image-2.5-flare","gpt-image-2.5-sunburst","gpt-6-astra","gemini-3.8-flash","muse-spark-1.3","claude-fable-5-1","hy4-preview","coding-glm-5.3-flash-free","glm-5.3-flash"],"key":"...","doc":"https://docs.aihubmix.com"},
+{"id":"helicone","name":"Helicone","cat":"gateway","api":"openai","base":"https://ai-gateway.helicone.ai/v1","models":["deepseek-reasoner","deepseek-v3.2","claude-4.5-opus","grok-4-1-fast-non-reasoning","grok-4-1-fast-reasoning","gemini-3-pro-preview","gpt-5.1","gpt-5.1-chat-latest","gpt-5.1-codex","gpt-5.1-codex-mini","kimi-k2-thinking","claude-4.5-haiku","claude-haiku-4-5-20251001","gpt-5-pro","glm-4.6","claude-4.5-sonnet","claude-sonnet-4-5-20250929","qwen3-vl-235b-a22b-instruct","deepseek-v3.1-terminus","grok-4-fast-non-reasoning","grok-4-fast-reasoning","gpt-5-codex","kimi-k2-0905","qwen3-next-80b-a3b-instruct","grok-code-fast-1","gpt-5","gpt-5-chat-latest","gpt-5-mini","gpt-5-nano","claude-opus-4-1"],"key":"HELICONE_API_KEY","doc":"https://helicone.ai/models"},
+{"id":"requesty","name":"Requesty","cat":"gateway","api":"openai","base":"https://router.requesty.ai/v1","models":["gemini-4-neon","gemini-4-neon@eu","gemini-4-neon@us","gpt-6.2-astra","gpt-6.2-astra@eu","gpt-6.2-astra@us","gpt-6.2-sol","gpt-6.2-sol@eu","gpt-6.2-sol@us","hy4-flash","qwen4-max","gemini-4-hydrogen","gemini-4-hydrogen@eu","gemini-4-hydrogen@us","gemini-4-carbon","gemini-4-carbon@eu","claude-fable-5.2","hy4","gpt-6.1-terra","gpt-6.1-terra@eu","gpt-6.1-terra@us","kimi-k3.1-pro","kimi-k3.1-pro-highspeed","kimi-k3.1-pro-highspeed@us","kimi-k3.1-pro@eu","minimax-m3.1-flash","minimax-m3.1-flash@eu","deepseek-v4.1-flash-1017","deepseek-v4.1-flash-1017@eu","muse-spark-open"],"key":"REQUESTY_API_KEY","doc":"https://requesty.ai/solution/llm-routing/models"},
+{"id":"kilo","name":"Kilo Gateway","cat":"gateway","api":"openai","base":"https://api.kilo.ai/api/gateway","models":["amazon/ergo-1.0","reflection/beam-contributor","scaledown/toolcall","scaledown/toolcall:free","stepfun/step-5","~google/gemini-carbon-latest","~google/gemini-hydrogen-latest","~google/gemini-neon-latest","~moonshotai/kimi-pro-latest","inclusionai/ling-3.2-air","upstage/solar-mini-4-5","upstage/solar-pro-4-contributor","z-ai/glm-5.4","radixark/daisyrose-27b","thinkingmachines/inkling-2-mini","inclusionai/lingsante-3.1-air-vl","google/gemini-4-neon","google/gemini-4-neon-fast","openai/gpt-6.2-astra","openai/gpt-6.2-astra-fast","openai/gpt-6.2-astra-pro","openai/gpt-6.2-sol","openai/gpt-6.2-sol-fast","openai/gpt-6.2-sol-pro","qwen/qwen4-max","recursive/flint-v1.0","tencent/hy4-flash","google/gemini-4-hydrogen","paperinstruments/ultramarine-1-flash","baidu/ernie-5.5-flash-preview:free"],"key":"KILO_API_KEY","doc":"https://kilo.ai"},
+{"id":"llmgateway","name":"DevPass (LLM Gateway)","cat":"gateway","api":"openai","base":"https://api.llmgateway.io/v1","models":["ergo-1.0","glm-5.4","inkling-2-mini","kimi-k3.1-pro-prime","gemini-4-neon","gpt-6.2-astra","gpt-6.2-sol","hy4-flash","qwen4-max","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5-2","deepseek-v4.1-flash-uncensored","muse-ember-1.0","hy4","deepseek-v4.1-flash-cyber","gpt-6.1-terra","kimi-k3.1-pro","kimi-k3.1-pro-highspeed","minimax-m3.1-flash","deepseek-v4.1-flash-1017","deepseek-v4.1-flash-latest","muse-spark-open","gemini-4-argon","muse-wonder-1.0","reka-edge-2603","claude-haiku-5-5","beam-1.0-501b-a23b","mistral-large-4","gpt-6.1-sol"],"key":"LLMGATEWAY_API_KEY","doc":"https://llmgateway.io/docs"},
+{"id":"nano-gpt","name":"NanoGPT","cat":"gateway","api":"openai","base":"https://nano-gpt.com/api/v1","models":["hemmingway/hemmingway-1","hemmingway/hemmingway-1.5","TEE/glm-5.3-uncensored","upstage/solar-mini-4-5","upstage/solar-mini-4-5:thinking","upstage/solar-pro-4-contributor","upstage/solar-pro-4-contributor:thinking","yetalabs/kimi-k3.1-pro-abliterated","orca/orcacyber-hy4-flash","orca/orcacyber-inkling-2-mini","orca/orcacyber-ling-3.2-flash","orca/orcacyber-step-5-preview","thinkingmachines/inkling-2-mini","inclusionai/lingsante-3.1-air-vl","google/gemini-4-neon","jcartu/deepseek-v4.1-flash-1017-abliterated-lossless-csf","orca/orcacyber-glm-5.3","orca/orcacyber-hy4","orca/orcacyber-ultra-1.0","orca/orcacyber-zero-1.0","radixark/daisyrose-27b","kitani/clover-2","kitani/clover-2:thinking","openai/gpt-6.2-astra","openai/gpt-6.2-astra-pro","openai/gpt-6.2-sol","openai/gpt-6.2-sol-pro","deepseek/deepseek-v4.1-flash-1017-abliterated","deepseek/deepseek-v4.1-flash-1017-abliterated:thinking","lyber/deepseek-v4.1-flash-1017-abliterated"],"key":"NANO_GPT_API_KEY","doc":"https://docs.nano-gpt.com"},
+{"id":"poe","name":"Poe","cat":"gateway","api":"openai","base":"https://api.poe.com/v1","models":["google/gemini-3.8-flash","google/gemini-omni-1.1-flash","google/gemini-3.7-flash","google/gemini-3.5-flash-lite","google/gemini-3.6-flash","anthropic/claude-opus-4.8","google/gemini-3.5-flash","google/gemini-3.1-flash-lite","empiriolabs/deepseek-v4-flash-el","empiriolabs/deepseek-v4-pro-el","openai/gpt-5.5","openai/gpt-5.5-pro","openai/gpt-image-2","novita/kimi-k2.6","anthropic/claude-opus-4.7","google/gemma-4-31b","openai/gpt-5.4-mini","openai/gpt-5.4-nano","xai/grok-4.20-multi-agent","openai/gpt-5.4","openai/gpt-5.4-pro","openai/gpt-5.3-instant","google/gemini-3.1-pro","anthropic/claude-sonnet-4.6","novita/glm-5","anthropic/claude-opus-4.6","openai/gpt-5.3-codex","openai/gpt-5.3-codex-spark","fireworks-ai/kimi-k2.5-fw","novita/kimi-k2.5"],"key":"POE_API_KEY","doc":"https://creator.poe.com/docs/external-applications/openai-compatible-api"},
+{"id":"vercel","name":"Vercel AI Gateway","cat":"gateway","api":"openai","base":"https://ai-gateway.vercel.sh/v1","models":["amazon/ergo-1.0","reflection/beam-contributor","scaledown/toolcall","stepfun/step-5","zai/glm-5.4","thinkingmachines/inkling-2-mini","google/gemini-4-neon","google/gemini-4-neon-fast","openai/gpt-6.2-astra","openai/gpt-6.2-astra-fast","openai/gpt-6.2-sol","openai/gpt-6.2-sol-fast","alibaba/qwen4-max","recursive/flint-v1.0","tencent/hy4-flash","google/gemini-4-hydrogen","paperinstruments/ultramarine-1-flash","google/gemini-4-carbon","anthropic/claude-fable-5.2","anthropic/claude-fable-5.2-fast","meta/muse-ember","deepseek/deepseek-v4.1-flash-1017-ultrafast","humansand/ampersand-v0.1","google/gemini-omni-1.2-flash","thinkingmachines/inkling-2-small","tencent/hy4","meituan/longcat-2.5","zai/glm-5.3-flashx-legal","inclusionai/ling-3.1-flash-1019","particle/particle-1"],"key":"...","doc":"https://vercel.com/docs/ai-gateway"},
+{"id":"edenai","name":"Eden AI","cat":"gateway","api":"openai","base":"https://api.edenai.run/v3","models":["gpt-6-astra-healthcare","gpt-6.1-sol-healthcare","gpt-6.2-astra-healthcare","gpt-6.2-sol-healthcare","glm-5.4","inkling-2-mini","gemini-4-neon","gpt-6.2-astra","gpt-6.2-sol","qwen4-max","~gemini-flash-latest","gemini-4-hydrogen","~gemini-pro-latest","gemini-4-carbon","~claude-fable-latest","claude-fable-5-2","inkling-2-small","hy4","glm-5.3-flashx-legal","~gpt-terra-latest","gpt-6.1-terra","kimi-k3.1-pro","kimi-k3.1-pro-highspeed","minimax-m3.1-flash","~deepseek-flash-latest","deepseek-v4.1-flash-1017","muse-spark-open","gemini-4-argon","muse-wonder-1.0","~claude-haiku-latest"],"key":"EDENAI_API_KEY","doc":"https://docs.edenai.co"},
+{"id":"opencode","name":"OpenCode","cat":"gateway","api":"openai","base":"https://opencode.ai/inference/openai/v1","models":["seaglass-alpha-free","gemini-4-neon","tidepool-alpha-free","gpt-6.2-astra","gpt-6.2-sol","hy4-flash-free","qwen4-max-free","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5-2","muse-ember-1.0","iceman-free","inkling-2-small-free","crouton-alpha-free","longcat-2.5-free","pulse-alpha-free","kimi-k3.1-pro","flint-40b-free","minimax-m3.1-flash-free","deepseek-v4.1-flash","deepseek-v4.1-flash-free","ll-alpha-free","nemotron-3.5-super-vl-free","gemini-4-argon","cat-jam-free","muse-wonder-1.0","claude-haiku-5-5","exo-free","beam-free","mistral-large-4"],"key":"OPENCODE_API_KEY","doc":"https://opencode.ai/v2/docs/console/models/"},
+{"id":"litellm","name":"LiteLLM proxy","cat":"gateway","api":"openai","base":"http://localhost:4000/v1","models":["your-model"],"key":"none","doc":"https://docs.litellm.ai"},
+{"id":"openwebui","name":"Open WebUI","cat":"gateway","api":"openai","base":"http://localhost:3000/api","models":["your-model"],"key":"none","doc":"https://docs.openwebui.com"},
+{"id":"azure","name":"Azure","cat":"cloud","api":"azure","base":"https://YOUR-RESOURCE.openai.azure.com","models":["gpt-4o-mini","gpt-4o","gpt-4.1","gpt-4.1-mini"],"key":"...","doc":"https://learn.microsoft.com/azure/ai-services/openai/"},
+{"id":"amazon-bedrock","name":"Amazon Bedrock","cat":"cloud","api":"proxy","base":"","models":["global.amazon.ergo-1.0","us.amazon.ergo-1.0","global.openai.gpt-6.2-astra","global.openai.gpt-6.2-sol","openai.gpt-6.2-astra","openai.gpt-6.2-sol","us.openai.gpt-6.2-astra","us.openai.gpt-6.2-sol","anthropic.claude-fable-5-2","global.anthropic.claude-fable-5-2","us.anthropic.claude-fable-5-2","global.openai.gpt-6.1-terra","openai.gpt-6.1-terra","us.openai.gpt-6.1-terra","global.moonshotai.kimi-k3.1","in.moonshotai.kimi-k3.1","us.moonshotai.kimi-k3.1","anthropic.claude-haiku-5-5","au.anthropic.claude-haiku-5-5","ca.anthropic.claude-haiku-5-5","eu.anthropic.claude-haiku-5-5","global.anthropic.claude-haiku-5-5","jp.anthropic.claude-haiku-5-5","us.anthropic.claude-haiku-5-5","global.openai.gpt-6.1-sol","openai.gpt-6.1-sol","us.openai.gpt-6.1-sol","anthropic.claude-sonnet-5-5","au.anthropic.claude-sonnet-5-5","ca.anthropic.claude-sonnet-5-5"],"key":"AWS credentials / Bedrock token","doc":"https://docs.aws.amazon.com/bedrock/"},
+{"id":"google-vertex","name":"Vertex","cat":"cloud","api":"proxy","base":"","models":["gemini-4-neon","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5-2@default","deepseek-ai/deepseek-v4.1-flash-1017-maas","gemini-4-argon","claude-haiku-5-5@default","gemini-nano-banana-2.1","claude-sonnet-5-5@default","claude-opus-5-5@default","xai/grok-4.7","gemini-3.8-flash","claude-fable-5-1@default","gemini-3.7-flash","xai/grok-4.6","claude-opus-5@default","gemini-3.5-flash-lite","gemini-3.6-flash","claude-sonnet-5@default","gemini-3.1-flash-lite-image","zai-org/glm-5.2-maas","claude-fable-5@default","claude-opus-4-8@default","gemini-3-pro-image","gemini-3.1-flash-image","gemini-3.5-flash","gemini-3.1-flash-lite","xai/grok-4.3","claude-opus-4-7@default","google/gemma-4-26b-a4b-it-maas"],"key":"GCP service account / token","doc":"https://cloud.google.com/vertex-ai/docs"},
+{"id":"databricks","name":"Databricks","cat":"cloud","api":"openai","base":"https://YOUR-WORKSPACE.cloud.databricks.com/ai-gateway/mlflow/v1","models":["system.ai.gpt-6-2-astra","system.ai.gpt-6-2-sol","system.ai.gemini-4-hydrogen","system.ai.gemini-4-carbon","system.ai.claude-fable-5-2","databricks-gpt-6-1-terra","databricks-kimi-k3-1-pro","databricks-deepseek-v4-1-flash-1017","databricks-gemini-4-argon","databricks-claude-haiku-5-5","databricks-gpt-6-1-sol","databricks-claude-sonnet-5-5","databricks-claude-opus-5-5","databricks-gpt-6-luna","databricks-gpt-6-sol","databricks-grok-4-7","databricks-gpt-6-astra","databricks-gemini-3-8-flash","databricks-claude-fable-5-1","databricks-glm-5-3-flash","databricks-glm-5-3","databricks-gemini-3-7-flash","databricks-grok-4-6","databricks-claude-opus-5","databricks-gemini-3-5-flash-lite","databricks-kimi-k3","databricks-gpt-5-6-luna","databricks-gpt-5-6-sol","databricks-gpt-5-6-terra","databricks-claude-sonnet-5"],"key":"dapi...","doc":"https://docs.databricks.com/aws/en/machine-learning/foundation-models/"},
+{"id":"snowflake-cortex","name":"Snowflake Cortex","cat":"cloud","api":"openai","base":"https://YOUR_ACCOUNT.snowflakecomputing.com/api/v2/cortex/v1","models":["claude-opus-5","openai-gpt-5.6-luna","openai-gpt-5.6-sol","openai-gpt-5.6-terra","claude-sonnet-5","claude-fable-5","claude-opus-4-8","openai-gpt-5.5","claude-opus-4-7","openai-gpt-5.4","gemini-3.1-pro","claude-sonnet-4-6","claude-opus-4-6","openai-gpt-5.2","claude-opus-4-5","openai-gpt-5.1","claude-haiku-4-5","claude-sonnet-4-5","openai-gpt-5","openai-gpt-5-mini","openai-gpt-5-nano","openai-gpt-4.1","deepseek-r1","snowflake-llama3.3-70b","mistral-large2"],"key":"...","doc":"https://docs.snowflake.com/en/user-guide/snowflake-cortex"},
+{"id":"oci","name":"OCI Generative AI","cat":"cloud","api":"openai","base":"https://inference.generativeai.us-chicago-1.oci.oraclecloud.com/openai/v1","models":["xai.grok-4.7","xai.grok-4.6","xai.grok-4.3","xai.grok-4.20-non-reasoning","xai.grok-4.20-reasoning","openai.gpt-oss-120b","openai.gpt-oss-20b","meta.llama-4-maverick-17b-128e-instruct-fp8","meta.llama-4-scout-17b-16e-instruct","meta.llama-3.3-70b-instruct"],"key":"OCI_GENAI_API_KEY","doc":"https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm"},
+{"id":"watsonx","name":"watsonx.ai","cat":"cloud","api":"proxy","base":"","models":["ibm/granite-4-h-small","openai/gpt-oss-120b","meta-llama/llama-4-maverick-17b-128e-instruct-fp8","mistralai/mistral-small-3-1-24b-instruct-2503","meta-llama/llama-3-3-70b-instruct"],"key":"IBM Cloud API key + project ID","doc":"https://www.ibm.com/products/watsonx-ai"},
+{"id":"sap-ai-core","name":"SAP AI Core","cat":"cloud","api":"proxy","base":"","models":["gpt-6.1-sol","gpt-6-luna","gpt-6-astra","gemini-3.8-flash","qwen3.8-max","gemini-3.5-flash-lite","gemini-3.6-flash","gpt-5.6-luna","gpt-5.6-sol","gpt-5.6-terra","qwen3.7-plus","anthropic--claude-4.8-opus","qwen3.7-max","gemini-3.5-flash","gemini-3.1-flash-lite","mistralai--mistral-medium","qwen3.6-flash","gpt-5.5","gemini-embedding-2","anthropic--claude-4.7-opus","qwen3.6-plus","gpt-5.4","anthropic--claude-4.6-sonnet","anthropic--claude-4.6-opus","gpt-5.2","amazon--nova-lite","anthropic--claude-4.5-opus","nvidia--llama-nemotron-embed-1b","anthropic--claude-4.5-haiku","anthropic--claude-4.5-sonnet"],"key":"SAP AI Core service key","doc":"https://help.sap.com/docs/sap-ai-core"},
+{"id":"gitlab","name":"GitLab Duo","cat":"cloud","api":"proxy","base":"","models":["duo-chat-haiku-5-5","duo-chat-gpt-6-1-sol","duo-chat-sonnet-5-5","duo-chat-gpt-6-luna","duo-chat-gpt-6-sol","duo-chat-opus-5-5","duo-chat-gpt-6-astra","duo-chat-fable-5-1","duo-chat-opus-5","duo-chat-gpt-5-6-luna","duo-chat-gpt-5-6-sol","duo-chat-gpt-5-6-terra","duo-chat-sonnet-5","duo-chat-fable-5","duo-chat-opus-4-8","duo-chat-gpt-5-5","duo-chat-opus-4-7","duo-chat-gpt-5-4-mini","duo-chat-gpt-5-4-nano","duo-chat-gpt-5-4","duo-chat-sonnet-4-6","duo-chat-gpt-5-3-codex","duo-chat-opus-4-6","duo-chat-gpt-5-2","duo-chat-opus-4-5","duo-chat-gpt-5-1","duo-chat-haiku-4-5","duo-chat-gpt-5-mini"],"key":"GitLab token","doc":"https://docs.gitlab.com/ee/user/gitlab_duo/"},
+{"id":"cloudflare-workers-ai","name":"Cloudflare Workers AI","cat":"cloud","api":"openai","base":"https://api.cloudflare.com/client/v4/accounts/YOUR_ACCOUNT_ID/ai/v1","models":["@cf/thinkingmachines/inkling-2-small","@cf/cloudflare/clairic-flash","@cf/deepseek-ai/deepseek-v4.1-flash-1017","@cf/daily-co/phonellm-mini-alpha-2","@cf/qwen/qwen3.8-27b","@cf/zai-org/glm-5.3","@cf/google/gemma-4-26b-a4b-it","@cf/zai-org/glm-4.7-flash","@cf/ibm-granite/granite-4.0-h-micro","@cf/aisingapore/gemma-sea-lion-v4-27b-it","@cf/openai/gpt-oss-120b","@cf/openai/gpt-oss-20b","@cf/meta/llama-4-scout-17b-16e-instruct","@cf/mistralai/mistral-small-3.1-24b-instruct","@cf/meta/llama-3.3-70b-instruct-fp8-fast","@cf/qwen/qwen2.5-coder-32b-instruct","@cf/meta/llama-3.2-11b-vision-instruct","@cf/meta/llama-guard-3-8b"],"key":"...","doc":"https://developers.cloudflare.com/workers-ai/"},
+{"id":"github-copilot","name":"GitHub Copilot","cat":"cloud","api":"openai","base":"https://api.githubcopilot.com","models":["gemini-4-neon","gpt-6.2-astra","gpt-6.2-sol","mai-code-2","mai-code-2-flash","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5.2","gpt-6.1-terra","gemini-4-argon","claude-haiku-5.5","gpt-6.1-sol","claude-sonnet-5.5","claude-opus-5.5","gpt-6-luna","gpt-6-sol","grok-4.7","gpt-6-astra","gemini-3.8-flash","claude-fable-5.1","grok-4.6","mai-code-1.1-flash","kimi-k3","gpt-5.6-luna","gpt-5.6-sol","grok-4.5","claude-sonnet-5","claude-fable-5","claude-opus-4.8","gpt-5.4-nano"],"key":"COPILOT_GITHUB_TOKEN","doc":"https://docs.github.com/en/copilot"},
+{"id":"venice","name":"Venice AI","cat":"cloud","api":"openai","base":"https://api.venice.ai/api/v1","models":["amazon-ergo-1-0","nvidia-nemotron-3-5-lightning-30b-a3b","inkling-2-mini","gemini-4-neon","openai-gpt-62-astra","openai-gpt-62-astra-pro","openai-gpt-62-sol","openai-gpt-62-sol-pro","qwen-4-max","glm-5-3-flash-uncensored","gemini-4-hydrogen","gemini-4-carbon","claude-fable-5-2","hy4","deepseek-v4-1-flash-1017-uncensored","openai-gpt-61-terra","abliteration-abliterated-model-large-flash","deepseek-v4-1-flash-1017-ultrafast","deepseek-v4-1-flash-uncensored","kimi-k3-1-pro","kimi-k3-1-pro-highspeed","minimax-m3-1-flash","deepseek-v4-1-flash-1017","muse-spark-open","nvidia-nemotron-3-5-super-vl-120b-a12b","gemini-4-argon","muse-wonder","claude-haiku-5-5","abliteration-abliterated-model-large-v2","openai-gpt-61-sol"],"key":"...","doc":"https://docs.venice.ai"},
+{"id":"writer","name":"Writer","cat":"cloud","api":"proxy","base":"https://api.writer.com/v1","models":["custom-model"],"key":"...","doc":"https://dev.writer.com"},
+{"id":"reka","name":"Reka AI","cat":"cloud","api":"proxy","base":"https://api.reka.ai/v1","models":["custom-model"],"key":"...","doc":"https://docs.reka.ai"},
+{"id":"aleph-alpha","name":"Aleph Alpha","cat":"cloud","api":"proxy","base":"https://api.aleph-alpha.com","models":["custom-model"],"key":"...","doc":"https://docs.aleph-alpha.com"},
+{"id":"lmstudio","name":"LMStudio","cat":"local","api":"openai","base":"http://127.0.0.1:1234/v1","models":["openai/gpt-oss-20b","qwen/qwen3-coder-30b","qwen/qwen3-30b-a3b-2507"],"key":"LMSTUDIO_API_KEY","doc":"https://lmstudio.ai/models"},
+{"id":"ollama","name":"Ollama (local)","cat":"local","api":"openai","base":"http://localhost:11434/v1","models":["llama3.2","llama3.1","qwen2.5","qwen2.5-coder","mistral","gemma2","phi4","deepseek-r1"],"key":"ollama","doc":"https://ollama.com"},
+{"id":"vllm","name":"vLLM (self-hosted)","cat":"local","api":"openai","base":"http://localhost:8000/v1","models":["your-model"],"key":"none","doc":"https://docs.vllm.ai"},
+{"id":"localai","name":"LocalAI","cat":"local","api":"openai","base":"http://localhost:8080/v1","models":["your-model"],"key":"none","doc":"https://localai.io"},
+{"id":"llamacpp","name":"llama.cpp server","cat":"local","api":"openai","base":"http://localhost:8080/v1","models":["your-model"],"key":"none","doc":"https://github.com/ggml-org/llama.cpp"},
+{"id":"jan","name":"Jan (local)","cat":"local","api":"openai","base":"http://localhost:1337/v1","models":["your-model"],"key":"none","doc":"https://jan.ai"},
+{"id":"gpt4all","name":"GPT4All (local)","cat":"local","api":"openai","base":"http://localhost:4891/v1","models":["your-model"],"key":"none","doc":"https://www.nomic.ai/gpt4all"},
+{"id":"textgenwebui","name":"Text Generation WebUI","cat":"local","api":"openai","base":"http://localhost:5000/v1","models":["your-model"],"key":"none","doc":"https://github.com/oobabooga/text-generation-webui"},
+{"id":"koboldcpp","name":"KoboldCpp","cat":"local","api":"openai","base":"http://localhost:5001/v1","models":["your-model"],"key":"none","doc":"https://github.com/LostRuins/koboldcpp"},
+{"id":"fastchat","name":"FastChat","cat":"local","api":"openai","base":"http://localhost:8000/v1","models":["your-model"],"key":"none","doc":"https://github.com/lm-sys/FastChat"},
+{"id":"tabby","name":"Tabby","cat":"local","api":"openai","base":"http://localhost:8080/v1","models":["your-model"],"key":"none","doc":"https://tabby.tabbyml.com"},
+{"id":"atomic-chat","name":"Atomic Chat","cat":"local","api":"openai","base":"http://127.0.0.1:1337/v1","models":["gemma-4-E4B-it-IQ4_XS","gemma-4-E4B-it-MLX-4bit","Qwen3_5-9B-MLX-4bit","Qwen3_5-9B-Q4_K_M","Meta-Llama-3_1-8B-Instruct-GGUF"],"key":"ATOMIC_CHAT_API_KEY","doc":"https://atomic.chat"},
+{"id":"custom","name":"Custom / Other (OpenAI-compatible)","cat":"custom","api":"openai","base":"","models":["custom-model"],"key":"...","doc":""}
+];
 
 const STORE_CONFIG = "aiChat.config.v1";
 const STORE_MESSAGES = "aiChat.messages.v1";
@@ -485,7 +816,11 @@ const els = {
   passInput: $("passInput"), loginErr: $("loginErr"), unlockBtn: $("unlockBtn"),
   saveBtn: $("saveBtn"), saveErr: $("saveErr"), resetBtn: $("resetBtn"),
   cfgProvider: $("cfgProvider"), cfgModel: $("cfgModel"), cfgBaseUrl: $("cfgBaseUrl"),
-  cfgApiKey: $("cfgApiKey"), cfgSystem: $("cfgSystem"), cfgPasscode: $("cfgPasscode")
+  cfgApiKey: $("cfgApiKey"), cfgSystem: $("cfgSystem"), cfgPasscode: $("cfgPasscode"),
+  downloadBtn: $("downloadBtn"),
+  cfgModelCustom: $("cfgModelCustom"), providerSearch: $("providerSearch"),
+  providerCount: $("providerCount"), providerHint: $("providerHint"),
+  modelHint: $("modelHint"), loadModelsBtn: $("loadModelsBtn")
 };
 
 let messages = [];
@@ -494,11 +829,43 @@ let currentController = null;
 let toastTimer = null;
 
 /* ------------------ Config ------------------ */
+const PROVIDER_GROUPS = [
+  ["lab", "Frontier labs"],
+  ["host", "Inference platforms"],
+  ["asia", "Chinese & Asian providers"],
+  ["gateway", "Gateways & routers"],
+  ["cloud", "Cloud & enterprise"],
+  ["local", "Local / self-hosted"],
+  ["custom", "Custom"]
+];
+
+function getProvider(id) {
+  return PROVIDERS.find((p) => p.id === id)
+    || PROVIDERS.find((p) => p.id === "custom")
+    || PROVIDERS[0];
+}
+
+/* Small non-cryptographic hash so the passcode is not stored or shown as plain text.
+   This is a UI gate, not server-grade security. */
+function passHash(text) {
+  const s = "starai::" + String(text);
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
 function loadConfig() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORE_CONFIG) || "{}") || {}; } catch (_) {}
   const cfg = { ...ADMIN, ...saved };
-  if (!["openai", "gemini"].includes(cfg.provider)) cfg.provider = "openai";
+  if (cfg.provider === "gemini") cfg.provider = "google"; // migrate old config
+  if (!PROVIDERS.some((p) => p.id === cfg.provider)) cfg.provider = "openai";
   return cfg;
 }
 
@@ -515,7 +882,9 @@ function showToast(text) {
 
 function updateModelPill() {
   const cfg = loadConfig();
-  els.modelPill.textContent = (cfg.provider === "gemini" ? "Gemini · " : "API · ") + (cfg.model || "default");
+  const p = getProvider(cfg.provider);
+  els.modelPill.textContent = p.name + " · " + (cfg.model || "default");
+  els.modelPill.title = "Active provider: " + p.name + (cfg.model ? " · " + cfg.model : "");
 }
 
 /* ------------------ Rendering helpers ------------------ */
@@ -672,17 +1041,38 @@ function restoreMessages() {
 }
 
 /* ------------------ API calls ------------------ */
+function chatEndpoint(base) {
+  if (/\/chat\/completions$/i.test(base)) return base;
+  return base + "/chat/completions";
+}
+
 async function callAPI(cfg, history) {
   const controller = new AbortController();
   currentController = controller;
   const timeout = setTimeout(() => controller.abort(), 120000);
 
   try {
+    const provider = getProvider(cfg.provider);
+    const apiType = provider.api || "openai";
+    const base = String(cfg.baseUrl || provider.base || "").replace(/\/+$/, "");
+    const model = String(cfg.model || (provider.models && provider.models[0]) || "").trim();
+
+    if (!base) {
+      throw new Error("No Base URL is set for " + provider.name + ". Add one in ⚙ admin, or point it at a proxy/gateway.");
+    }
+    if (!model) {
+      throw new Error("No model is selected. Pick one in ⚙ admin.");
+    }
+    const needsKey = provider.cat !== "local" && provider.id !== "custom";
+    if (needsKey && !cfg.apiKey) {
+      throw new Error("An API key is required for " + provider.name + ". Add it in ⚙ admin.");
+    }
+
     let url, body, headers;
 
-    if (cfg.provider === "gemini") {
-      const base = String(cfg.baseUrl || "https://generativelanguage.googleapis.com/v1beta").replace(/\/+$/, "");
-      url = base + "/models/" + encodeURIComponent(cfg.model) + ":generateContent?key=" + encodeURIComponent(cfg.apiKey);
+    if (apiType === "gemini") {
+      const geminiModel = model.replace(/^models\//, "");
+      url = base + "/models/" + encodeURIComponent(geminiModel) + ":generateContent?key=" + encodeURIComponent(cfg.apiKey);
       headers = { "Content-Type": "application/json" };
       body = {
         contents: history.map((m) => ({
@@ -692,15 +1082,65 @@ async function callAPI(cfg, history) {
         systemInstruction: { parts: [{ text: cfg.systemPrompt || "" }] },
         generationConfig: { temperature: 0.7 }
       };
-    } else {
-      const base = String(cfg.baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
-      url = base + "/chat/completions";
+    } else if (apiType === "anthropic") {
+      url = base + "/messages";
+      headers = {
+        "Content-Type": "application/json",
+        "x-api-key": cfg.apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      };
+      body = {
+        model,
+        max_tokens: 4096,
+        temperature: 0.7,
+        system: cfg.systemPrompt || "",
+        messages: history.map((m) => ({
+          role: m.role === "assistant" ? "assistant" : "user",
+          content: m.text
+        }))
+      };
+    } else if (apiType === "cohere") {
+      url = base + "/chat";
       headers = {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + cfg.apiKey
       };
       body = {
-        model: cfg.model || "gpt-4o-mini",
+        model,
+        temperature: 0.7,
+        messages: [
+          ...(cfg.systemPrompt ? [{ role: "system", content: cfg.systemPrompt }] : []),
+          ...history.map((m) => ({
+            role: m.role === "assistant" ? "assistant" : "user",
+            content: m.text
+          }))
+        ]
+      };
+    } else if (apiType === "azure") {
+      url = base + "/openai/deployments/" + encodeURIComponent(model)
+        + "/chat/completions?api-version=2024-10-21";
+      headers = {
+        "Content-Type": "application/json",
+        "api-key": cfg.apiKey
+      };
+      body = {
+        messages: [
+          { role: "system", content: cfg.systemPrompt || "You are a helpful assistant." },
+          ...history.map((m) => ({ role: m.role, content: m.text }))
+        ],
+        temperature: 0.7
+      };
+    } else {
+      url = chatEndpoint(base);
+      headers = { "Content-Type": "application/json" };
+      if (cfg.apiKey) headers.Authorization = "Bearer " + cfg.apiKey;
+      if (provider.id === "openrouter") {
+        headers["HTTP-Referer"] = location.origin || "https://localhost";
+        headers["X-Title"] = "StarAI";
+      }
+      body = {
+        model,
         messages: [
           { role: "system", content: cfg.systemPrompt || "You are a helpful assistant." },
           ...history.map((m) => ({ role: m.role, content: m.text }))
@@ -720,17 +1160,33 @@ async function callAPI(cfg, history) {
     try { data = await res.json(); } catch (_) { data = {}; }
 
     if (!res.ok) {
-      const msg = data.error?.message || data.error || ("Request failed (HTTP " + res.status + ")");
+      const msg = data.error?.message || data.error || data.message || ("Request failed (HTTP " + res.status + ")");
       throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
     }
 
-    if (cfg.provider === "gemini") {
+    if (apiType === "gemini") {
       const candidate = data.candidates?.[0];
       const text = candidate?.content?.parts?.map((p) => p.text || "").join("") || "";
       if (!text) {
         const reason = data.promptFeedback?.blockReason || candidate?.finishReason;
         throw new Error(reason ? "Response blocked or empty (" + reason + ")" : "Empty response from model");
       }
+      return text;
+    }
+
+    if (apiType === "anthropic") {
+      const text = (data.content || []).map((c) => c.text || "").join("") || "";
+      if (!text) throw new Error(data.error?.message || "Empty response from model");
+      return text;
+    }
+
+    if (apiType === "cohere") {
+      let text = "";
+      if (Array.isArray(data.message?.content)) {
+        text = data.message.content.map((c) => c.text || "").join("");
+      }
+      if (!text && typeof data.text === "string") text = data.text;
+      if (!text) throw new Error(data.error?.message || "Empty response from model");
       return text;
     }
 
@@ -750,7 +1206,8 @@ async function sendMessage() {
   if (!text) return;
 
   const cfg = loadConfig();
-  if (!cfg.apiKey) {
+  const activeProvider = getProvider(cfg.provider);
+  if (!cfg.apiKey && activeProvider.cat !== "local" && activeProvider.id !== "custom") {
     addMessage("assistant", "The admin hasn't configured an API key yet. Click the ⚙ button and add one to start chatting.", true);
     return;
   }
@@ -807,6 +1264,107 @@ els.clearBtn.addEventListener("click", () => {
 });
 
 /* ------------------ Admin panel ------------------ */
+function populateProviderSelect(filter = "", keepId = "") {
+  const q = filter.trim().toLowerCase();
+  const previous = keepId || els.cfgProvider.value;
+  els.cfgProvider.innerHTML = "";
+  let visible = 0;
+
+  for (const [cat, label] of PROVIDER_GROUPS) {
+    const items = PROVIDERS.filter((p) => p.cat === cat && (
+      !q || (p.name + " " + p.id + " " + (p.base || "") + " " + (p.key || "")).toLowerCase().includes(q)
+    ));
+    if (!items.length) continue;
+
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const p of items) {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.name;
+      group.append(opt);
+      visible++;
+    }
+    els.cfgProvider.append(group);
+  }
+
+  els.providerCount.textContent = "(" + visible + ")";
+  if (previous && Array.from(els.cfgProvider.options).some((o) => o.value === previous)) {
+    els.cfgProvider.value = previous;
+  } else if (els.cfgProvider.options.length) {
+    els.cfgProvider.selectedIndex = 0;
+  }
+}
+
+function currentModelValue() {
+  if (els.cfgModel.value === "__custom__") return els.cfgModelCustom.value.trim();
+  return els.cfgModel.value;
+}
+
+function fillModelSelect(models, selectedModel) {
+  const unique = [];
+  for (const m of (models || [])) {
+    if (m && !unique.includes(m)) unique.push(m);
+  }
+  if (!unique.length) unique.push("custom-model");
+
+  els.cfgModel.innerHTML = "";
+  unique.forEach((id) => {
+    const opt = document.createElement("option");
+    opt.value = id;
+    opt.textContent = id;
+    els.cfgModel.append(opt);
+  });
+
+  const customOpt = document.createElement("option");
+  customOpt.value = "__custom__";
+  customOpt.textContent = "✏️ Custom model… (type your own)";
+  els.cfgModel.append(customOpt);
+
+  const wanted = String(selectedModel || "").trim();
+  if (wanted && !unique.includes(wanted)) {
+    const opt = document.createElement("option");
+    opt.value = wanted;
+    opt.textContent = wanted + "  (custom)";
+    els.cfgModel.insertBefore(opt, customOpt);
+    els.cfgModel.value = wanted;
+  } else if (wanted) {
+    els.cfgModel.value = wanted;
+  } else {
+    els.cfgModel.value = unique[0];
+  }
+
+  const isCustom = els.cfgModel.value === "__custom__";
+  els.cfgModelCustom.hidden = !isCustom;
+  els.cfgModelCustom.placeholder = "Type the exact model ID";
+  updateAdminHints();
+}
+
+function renderModelOptions(providerId, selectedModel) {
+  fillModelSelect(getProvider(providerId).models, selectedModel);
+}
+
+function updateAdminHints() {
+  const p = getProvider(els.cfgProvider.value);
+  els.cfgBaseUrl.placeholder = p.base || "https://your-proxy.example.com/v1";
+  els.cfgApiKey.placeholder = p.key ? "e.g. " + p.key : "API key";
+
+  if (p.api === "proxy") {
+    els.providerHint.textContent = "⚠ " + p.name + " needs OAuth/cloud credentials. Point the Base URL at a proxy or gateway that accepts an API key.";
+    els.providerHint.classList.add("warn");
+  } else if (p.cat === "local") {
+    els.providerHint.textContent = "Local server — no real API key needed. Start it, then use its base URL.";
+    els.providerHint.classList.remove("warn");
+  } else {
+    els.providerHint.textContent = "Requests go directly to " + p.name + (p.doc ? " · docs: " + p.doc : "");
+    els.providerHint.classList.remove("warn");
+  }
+
+  els.modelHint.textContent = (p.models && p.models.length)
+    ? p.models.length + " preset model" + (p.models.length === 1 ? "" : "s") + " loaded. Use ↻ for the live list, or “Custom model” for anything else."
+    : "Choose “Custom model” and type the model ID.";
+}
+
 function openModal() {
   const cfg = loadConfig();
   els.loginErr.textContent = "";
@@ -816,13 +1374,16 @@ function openModal() {
   els.passInput.value = "";
   els.modal.hidden = false;
   setTimeout(() => els.passInput.focus(), 30);
-  // pre-fill fields (hidden until unlocked)
+
+  populateProviderSelect("", cfg.provider);
   els.cfgProvider.value = cfg.provider;
-  els.cfgModel.value = cfg.model || "";
-  els.cfgBaseUrl.value = cfg.baseUrl || "";
+  els.cfgBaseUrl.value = cfg.baseUrl || getProvider(cfg.provider).base || "";
   els.cfgApiKey.value = cfg.apiKey || "";
   els.cfgSystem.value = cfg.systemPrompt || "";
   els.cfgPasscode.value = "";
+  els.providerSearch.value = "";
+  els.cfgModelCustom.value = "";
+  renderModelOptions(cfg.provider, cfg.model);
 }
 
 function closeModal() { els.modal.hidden = true; }
@@ -833,11 +1394,22 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.mod
 
 function tryUnlock() {
   const cfg = loadConfig();
-  if (els.passInput.value === String(cfg.passcode || "")) {
+  const entered = els.passInput.value;
+  const hashOk = cfg.passcodeHash && passHash(entered) === cfg.passcodeHash;
+  const legacyOk = cfg.passcode && entered === String(cfg.passcode);
+
+  if (hashOk || legacyOk) {
+    // Migrate any old plain-text passcode to a hash.
+    if (cfg.passcode || !cfg.passcodeHash) {
+      cfg.passcodeHash = passHash(entered);
+      delete cfg.passcode;
+      saveConfig(cfg);
+    }
     els.loginView.hidden = true;
     els.adminView.hidden = false;
     els.loginErr.textContent = "";
-    setTimeout(() => els.cfgProvider.focus(), 30);
+    els.passInput.value = "";
+    setTimeout(() => els.providerSearch.focus(), 30);
   } else {
     els.loginErr.textContent = "Incorrect passcode.";
   }
@@ -845,29 +1417,178 @@ function tryUnlock() {
 els.unlockBtn.addEventListener("click", tryUnlock);
 els.passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
 
-const DEFAULTS_BY_PROVIDER = {
-  openai: { baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" },
-  gemini: { baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.0-flash" }
-};
+els.providerSearch.addEventListener("input", () => {
+  const before = els.cfgProvider.value;
+  populateProviderSelect(els.providerSearch.value, before);
+  if (els.cfgProvider.value !== before) {
+    const p = getProvider(els.cfgProvider.value);
+    els.cfgBaseUrl.value = p.base || "";
+    renderModelOptions(p.id, null);
+  }
+});
+
 els.cfgProvider.addEventListener("change", () => {
-  const d = DEFAULTS_BY_PROVIDER[els.cfgProvider.value];
-  if (d) { els.cfgBaseUrl.value = d.baseUrl; els.cfgModel.value = d.model; }
+  const p = getProvider(els.cfgProvider.value);
+  els.cfgBaseUrl.value = p.base || "";
+  renderModelOptions(p.id, null);
+});
+
+els.cfgModel.addEventListener("change", () => {
+  const isCustom = els.cfgModel.value === "__custom__";
+  els.cfgModelCustom.hidden = !isCustom;
+  if (isCustom) {
+    els.modelHint.textContent = "Type the exact model ID from the provider's docs or model list.";
+    setTimeout(() => els.cfgModelCustom.focus(), 20);
+  } else {
+    updateAdminHints();
+  }
+});
+
+els.cfgModelCustom.addEventListener("input", () => {
+  els.saveErr.textContent = "";
+});
+
+els.loadModelsBtn.addEventListener("click", async () => {
+  const p = getProvider(els.cfgProvider.value);
+  const base = els.cfgBaseUrl.value.trim().replace(/\/+$/, "");
+  const key = els.cfgApiKey.value.trim();
+
+  if (!base) { showToast("Set the Base URL first"); return; }
+  if (!key && p.cat !== "local") { showToast("Add the API key first"); return; }
+  if (p.api === "azure") { showToast("Azure uses deployment names — type yours with Custom model"); return; }
+
+  els.loadModelsBtn.disabled = true;
+  els.loadModelsBtn.textContent = "…";
+  try {
+    let url, headers = {};
+    if (p.api === "gemini") {
+      url = base + "/models?key=" + encodeURIComponent(key);
+    } else if (p.api === "anthropic") {
+      url = base + "/models";
+      headers = {
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      };
+    } else if (p.api === "cohere") {
+      url = base + "/models";
+      headers = { "Authorization": "Bearer " + key };
+    } else {
+      url = base + "/models";
+      if (key) headers.Authorization = "Bearer " + key;
+    }
+
+    const res = await fetch(url, { headers });
+    let data;
+    try { data = await res.json(); } catch (_) { data = {}; }
+    if (!res.ok) {
+      const msg = data.error?.message || data.message || ("HTTP " + res.status);
+      throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+    }
+
+    let list = [];
+    if (p.api === "gemini") {
+      list = (data.models || []).map((m) => String(m.name || "").replace(/^models\//, ""));
+    } else if (p.api === "cohere") {
+      list = (data.models || []).map((m) => m.name || m.id || "");
+    } else {
+      const rows = Array.isArray(data) ? data : (data.data || data.models || []);
+      list = rows.map((m) => m.id || m.name || "");
+    }
+    list = [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    if (!list.length) throw new Error("no models returned");
+
+    fillModelSelect(list, currentModelValue());
+    showToast(list.length + " models loaded");
+  } catch (err) {
+    showToast("Couldn't load models: " + (err && err.message ? err.message : err));
+  } finally {
+    els.loadModelsBtn.disabled = false;
+    els.loadModelsBtn.textContent = "↻";
+  }
 });
 
 els.saveBtn.addEventListener("click", () => {
   const cfg = loadConfig();
-  cfg.provider = els.cfgProvider.value;
-  cfg.model = els.cfgModel.value.trim() || DEFAULTS_BY_PROVIDER[cfg.provider].model;
-  cfg.baseUrl = els.cfgBaseUrl.value.trim() || DEFAULTS_BY_PROVIDER[cfg.provider].baseUrl;
+  const p = getProvider(els.cfgProvider.value);
+  const model = currentModelValue();
+  const baseUrl = els.cfgBaseUrl.value.trim() || p.base || "";
+
+  if (!model) { els.saveErr.textContent = "Choose a model or type a custom model ID."; return; }
+  if (!baseUrl) { els.saveErr.textContent = "Base URL is required. Use a proxy/gateway URL for providers that need OAuth."; return; }
+
+  cfg.provider = p.id;
+  cfg.model = model;
+  cfg.baseUrl = baseUrl;
   cfg.apiKey = els.cfgApiKey.value.trim();
   cfg.systemPrompt = els.cfgSystem.value;
   const newPass = els.cfgPasscode.value.trim();
-  if (newPass) cfg.passcode = newPass;
+  if (newPass) {
+    cfg.passcodeHash = passHash(newPass);
+    delete cfg.passcode;
+  }
   saveConfig(cfg);
   updateModelPill();
   els.saveErr.textContent = "";
   closeModal();
   showToast("Settings saved");
+});
+
+function buildAdminBlock(cfg) {
+  return [
+    "const ADMIN = {",
+    "  provider: " + JSON.stringify(cfg.provider) + ",",
+    "  baseUrl: " + JSON.stringify(cfg.baseUrl) + ",",
+    "  model: " + JSON.stringify(cfg.model) + ",",
+    "  apiKey: " + JSON.stringify(cfg.apiKey || "") + ",",
+    "  systemPrompt: " + JSON.stringify(cfg.systemPrompt || "") + ",",
+    "  // Passcode is stored as a hash, not as plain text. Change it from the admin panel.",
+    "  passcodeHash: " + JSON.stringify(cfg.passcodeHash || ""),
+    "};"
+  ].join("\n");
+}
+
+els.downloadBtn.addEventListener("click", async () => {
+  const cfg = loadConfig();
+  if (!cfg.apiKey) {
+    showToast("Add and save an API key first");
+    return;
+  }
+
+  els.downloadBtn.disabled = true;
+  els.downloadBtn.textContent = "Preparing…";
+  try {
+    let html = "";
+    try {
+      const res = await fetch(location.href.split("#")[0], { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      html = await res.text();
+    } catch (_) {
+      html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    const block = buildAdminBlock(cfg);
+    if (!/const ADMIN = \{[\s\S]*?\n\};/.test(html)) {
+      throw new Error("could not find the settings block");
+    }
+    html = html.replace(/const ADMIN = \{[\s\S]*?\n\};/, block);
+
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("Downloaded — upload this index.html to GitHub");
+  } catch (err) {
+    showToast("Couldn't prepare the file: " + (err && err.message ? err.message : err));
+  } finally {
+    els.downloadBtn.disabled = false;
+    els.downloadBtn.textContent = "Download site with this key (for sharing)";
+  }
 });
 
 els.resetBtn.addEventListener("click", () => {
@@ -877,9 +1598,12 @@ els.resetBtn.addEventListener("click", () => {
 });
 
 /* ------------------ Init ------------------ */
+populateProviderSelect("");
 updateModelPill();
 restoreMessages();
 autoResize();
 </script>
 </body>
 </html>
+
+
