@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nova-g" x1="8" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DF9FF"/>
+      <stop offset="0.5" stop-color="#22E6FF"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <radialGradient id="nova-core" cx="0" cy="0" r="1" gradientTransform="translate(32 30) rotate(90) scale(20)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#B9FBFF"/>
+      <stop offset="1" stop-color="#22E6FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="33" rx="27" ry="12" transform="rotate(-24 32 33)" stroke="url(#nova-g)" stroke-width="1.6" stroke-opacity="0.55"/>
+  <ellipse cx="32" cy="32" rx="14" ry="27" transform="rotate(-24 32 32)" stroke="#7C5CFF" stroke-width="1.1" stroke-opacity="0.35"/>
+  <path d="M32 5.5l5.2 20.1L57 32l-19.8 6.4L32 58.5l-5.2-20.1L7 32l19.8-6.4L32 5.5z" fill="url(#nova-g)"/>
+  <circle cx="32" cy="32" r="10" fill="url(#nova-core)" opacity="0.85"/>
+  <circle cx="32" cy="32" r="3.2" fill="#FFFFFF"/>
+  <circle cx="52" cy="14" r="2" fill="#7DF9FF"/>
+  <circle cx="12" cy="49" r="1.5" fill="#B9AAFF"/>
+</svg>

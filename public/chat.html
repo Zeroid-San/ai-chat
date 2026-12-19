@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="chrome" data-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#212121">
+  <title>Chat — NovaAI</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=20261211a">
+  <link rel="stylesheet" href="/css/chat.css?v=20261211a">
+  <script type="module" src="/js/motion.js?v=20261211a"></script>
+  <script type="module" src="/js/chat.js?v=20261211a"></script>
+</head>
+<body class="chat-page">
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="curtain-panel left"></span>
+    <span class="curtain-panel right"></span>
+  </div>
+  <div class="chat-shell">
+    <!-- ------------------------------ Sidebar ------------------------------ -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat navigation">
+      <div class="sidebar-head">
+        <a class="brand-lockup" href="/" title="NovaAI">
+          <img src="/assets/logo.svg" alt="" width="30" height="30">
+          <span class="brand-name" data-site-name>NovaAI</span>
+        </a>
+        <div class="sidebar-head-actions">
+          <button class="icon-btn sm plain sidebar-pin" id="pin-sidebar" type="button" aria-label="Pin sidebar" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3v1H7v-1l3-3-1-6z"/><path d="M12 14v7"/></svg>
+          </button>
+          <button class="icon-btn sm plain sidebar-close" id="close-sidebar" type="button" aria-label="Close sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-nav">
+        <button class="rail-btn primary" id="new-chat" type="button" title="New chat" aria-label="New chat">
+          <span class="rail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.5-1.2L20 7.3a2 2 0 0 0 0-2.8l-1.5-1.5a2 2 0 0 0-2.8 0L4.2 14.5 3 19l1 1z"/></svg>
+          </span>
+          <span class="rail-label">New chat</span>
+        </button>
+        <button class="rail-btn" id="photos-btn" type="button" title="Create photos" aria-label="Create photos">
+          <span class="rail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4.5 17 4.6-4.6a2 2 0 0 1 2.8 0l2.3 2.3 1.7-1.7a2 2 0 0 1 2.8 0l1.8 1.8"/></svg>
+          </span>
+          <span class="rail-label">Photos</span>
+        </button>
+        <button class="rail-btn" id="recents-btn" type="button" title="Recents" aria-label="Recents">
+          <span class="rail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span class="rail-label">Recents</span>
+        </button>
+        <button class="rail-btn" id="settings-link" type="button" title="Settings" aria-label="Settings">
+          <span class="rail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+          </span>
+          <span class="rail-label">Settings</span>
+        </button>
+      </div>
+
+      <div class="recents">
+        <div class="sidebar-section-head">
+          <span>Recents</span>
+          <button class="mini-add" id="recents-new" type="button" aria-label="New chat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="recents-list" id="recents-list">
+          <div class="recents-skeleton">
+            <span class="skeleton" style="height:30px"></span>
+            <span class="skeleton" style="height:30px"></span>
+            <span class="skeleton" style="height:30px"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <button class="rail-btn" id="theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <span class="rail-icon" data-theme-icon></span>
+          <span class="rail-label" data-theme-label>Light mode</span>
+        </button>
+
+        <button class="user-card" id="user-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span class="avatar sm" id="user-avatar">?</span>
+          <span class="user-meta">
+            <span class="user-name" id="user-name">Loading…</span>
+            <span class="user-plan" id="user-role">Member</span>
+          </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- -------------------------------- Main -------------------------------- -->
+    <main class="chat-main">
+      <header class="chat-topbar">
+        <button class="icon-btn sm plain menu-btn" id="open-sidebar" type="button" aria-label="Open sidebar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="topbar-title-wrap">
+          <h1 class="topbar-title" id="chat-title">New chat</h1>
+          <span class="topbar-sub" id="chat-sub">Start a conversation</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn sm plain" id="topbar-report" type="button" aria-label="Report a bug" title="Report a bug">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+          </button>
+          <button class="icon-btn sm plain" id="topbar-settings" type="button" aria-label="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <!-- Empty state -->
+        <section class="empty-state" id="empty-state">
+          <div class="empty-logo">
+            <img src="/assets/logo.svg" alt="" width="58" height="58">
+          </div>
+          <h2>Ready when you are.</h2>
+          <p id="empty-sub">Ask a question, start a draft, or think out loud.</p>
+
+          <div class="starter-grid" id="starter-grid">
+            <button type="button" class="starter" data-kind="write" data-prompt="Help me write a friendly product update email.">
+              <span class="starter-icon" style="--tint:#22e6ff">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M14 3v6h6"/></svg>
+              </span>
+              <span>
+                <strong>Write something</strong>
+                <em>Emails, posts, and drafts</em>
+              </span>
+            </button>
+            <button type="button" class="starter" data-kind="learn" data-prompt="Explain a tricky concept simply, as if I'm a beginner.">
+              <span class="starter-icon" style="--tint:#a78bfa">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M9 21h6M10 17v4M14 17v4"/></svg>
+              </span>
+              <span>
+                <strong>Learn something</strong>
+                <em>Clear explanations</em>
+              </span>
+            </button>
+            <button type="button" class="starter" data-kind="build" data-prompt="Write a Python function that fetches JSON from an API and handles errors.">
+              <span class="starter-icon" style="--tint:#34d399">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/><path d="m13 5-2 14"/></svg>
+              </span>
+              <span>
+                <strong>Build something</strong>
+                <em>Code and debugging</em>
+              </span>
+            </button>
+            <button type="button" class="starter" data-kind="brainstorm" data-prompt="Give me 10 creative ideas for a weekend side project.">
+              <span class="starter-icon" style="--tint:#ffd35c">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.9L19 9.7l-5.2 1.8L12 17l-1.8-5.5L5 9.7l5.2-1.8L12 3z"/></svg>
+              </span>
+              <span>
+                <strong>Brainstorm</strong>
+                <em>Ideas and angles</em>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <div class="messages" id="messages" aria-live="polite" aria-busy="false"></div>
+      </div>
+
+      <footer class="composer-dock">
+        <form class="chat-composer" id="chat-form">
+          <label class="sr-only" for="chat-input">Message NovaAI</label>
+          <textarea id="chat-input" class="chat-input" rows="1"
+            placeholder="Message NovaAI…" autocomplete="off" spellcheck="true"></textarea>
+          <div class="slash-menu" id="slash-menu" hidden>
+            <div class="slash-head">
+              <span>Skills</span>
+              <span id="slash-count">/</span>
+            </div>
+            <div class="slash-list" id="slash-list" role="listbox" aria-label="Chat skills"></div>
+          </div>
+          <div class="chat-composer-bar">
+            <div class="composer-left">
+              <span class="composer-hint" id="composer-hint">Enter to send · Shift + Enter for a new line</span>
+            </div>
+            <div class="composer-right">
+              <button class="icon-btn sm plain" type="button" id="stop-btn" hidden aria-label="Stop generating">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+              </button>
+              <button class="send-btn" type="submit" id="send-btn" aria-label="Send message" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+        <p class="composer-note">NovaAI can make mistakes. Check anything important.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- --------------------------- User menu --------------------------- -->
+  <div class="popover user-popover" id="user-menu" role="menu" hidden>
+    <div class="popover-head">
+      <span class="avatar" id="popover-avatar">?</span>
+      <div class="grow">
+        <strong id="popover-name">Loading…</strong>
+        <span class="small muted" id="popover-email"></span>
+      </div>
+    </div>
+    <hr class="divider">
+    <button type="button" role="menuitem" id="menu-settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      <span>Settings &amp; theme</span>
+    </button>
+    <button type="button" role="menuitem" id="menu-admin" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Admin console</span>
+    </button>
+    <hr class="divider">
+    <button type="button" role="menuitem" id="menu-logout" class="danger">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+      <span>Log out</span>
+    </button>
+  </div>
+
+  <!-- ------------------------- Chat context menu ------------------------- -->
+  <div class="popover chat-menu" id="chat-menu" role="menu" hidden>
+    <button type="button" role="menuitem" id="chat-rename">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.5-1.2L20 7.3a2 2 0 0 0 0-2.8l-1.5-1.5a2 2 0 0 0-2.8 0L4.2 14.5 3 19l1 1z"/></svg>
+      <span>Rename</span>
+    </button>
+    <button type="button" role="menuitem" id="chat-delete" class="danger">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>
+      <span>Delete chat</span>
+    </button>
+  </div>
+
+  <!-- ------------------------------ Rename modal ------------------------------ -->
+  <div class="modal" id="rename-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <form class="modal-card" id="rename-form">
+      <h3 style="margin-bottom:6px">Rename chat</h3>
+      <p class="small muted" style="margin-bottom:18px">Give this conversation a clearer name.</p>
+      <div class="field">
+        <label for="rename-input">Chat title</label>
+        <input class="input" id="rename-input" maxlength="120" required>
+      </div>
+      <div class="row gap-8" style="justify-content:flex-end;margin-top:20px">
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary btn-sm" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ------------------------------ Delete modal ------------------------------ -->
+  <div class="modal" id="delete-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <h3 style="margin-bottom:6px">Delete this chat?</h3>
+      <p class="small muted" style="margin-bottom:22px">This permanently removes the conversation and its messages. This cannot be undone.</p>
+      <div class="row gap-8" style="justify-content:flex-end">
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-danger btn-sm" type="button" id="confirm-delete">Delete chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------ Report modal ------------------------------ -->
+  <div class="modal" id="report-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <form class="modal-card" id="report-form">
+      <h3 style="margin-bottom:6px">Report a bug</h3>
+      <p class="small muted" style="margin-bottom:18px">
+        Tell us what went wrong. Reports go straight to the admin console with your
+        name, email, and the time it was sent.
+      </p>
+      <div class="field">
+        <label for="report-category">What kind of issue is it?</label>
+        <select class="select" id="report-category">
+          <option value="bug">Something is broken</option>
+          <option value="wrong-answer">The answer was wrong</option>
+          <option value="safety">Unsafe or harmful output</option>
+          <option value="ui">A layout or button issue</option>
+          <option value="performance">Slow or unresponsive</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="report-message">Details</label>
+        <textarea class="textarea" id="report-message" rows="5" maxlength="4000" required
+          placeholder="What happened, what you expected, and anything that helps us reproduce it."></textarea>
+      </div>
+      <div class="row gap-8" style="justify-content:flex-end;margin-top:20px">
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary btn-sm" type="submit" id="report-submit">Send report</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast-root"></div>
+</body>
+</html>
+

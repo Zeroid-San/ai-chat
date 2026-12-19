@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="chrome" data-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212121">
+  <title>Skills — NovaAI</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=20261211a">
+  <link rel="stylesheet" href="/css/skills.css?v=20261207i">
+  <script type="module" src="/js/motion.js?v=20261211a"></script>
+  <script type="module" src="/js/skills.js?v=20261211a"></script>
+</head>
+<body class="skills-page">
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="curtain-panel left"></span>
+    <span class="curtain-panel right"></span>
+  </div>
+  <header class="skills-topbar">
+    <div class="skills-topbar-inner">
+      <a class="brand-lockup" href="/chat">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand-name" data-site-name>NovaAI</span>
+      </a>
+      <div class="skills-topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="/photos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4.5 17 4.6-4.6a2 2 0 0 1 2.8 0l2.3 2.3 1.7-1.7a2 2 0 0 1 2.8 0l1.8 1.8"/></svg>
+          Photos
+        </a>
+        <a class="btn btn-ghost btn-sm" href="/chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Back to chat
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="skills-main">
+    <section class="skills-hero">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.1 5.1L19 10l-4.9 1.9L12 17l-2.1-5.1L5 10l4.9-1.9L12 3z"/></svg>
+        Skill catalog
+      </span>
+      <h1>Give NovaAI a specialty.</h1>
+      <p class="lede">
+        Browse <strong id="skill-total">3,000+</strong> ready-made skills — from code review and
+        security audits to marketing, data, design and writing. Pick one and it opens in chat with
+        the right instructions already loaded.
+      </p>
+      <p class="small muted">
+        In chat, type <code>/skill code-review -- your task</code> to use a skill, or
+        <code>/code-review your task</code> for the shortcut. Combine several with
+        <code>/skill code-review, api-contract-testing -- your task</code>.
+      </p>
+
+      <div class="skills-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+        <input id="skill-search" type="search" placeholder="Search skills — try “security”, “SEO”, “React”, “writing”…" autocomplete="off" maxlength="100" aria-label="Search skills">
+        <button class="skills-clear" id="skill-clear" type="button" aria-label="Clear search" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="skills-chips" id="skill-categories" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="skills-results" aria-live="polite">
+      <div class="skills-results-head">
+        <p class="skills-count" id="skills-count">Loading skills…</p>
+        <span class="skills-hint">Click “Use in chat” to start with this skill.</span>
+      </div>
+
+      <div class="skills-grid" id="skills-grid"></div>
+
+      <div class="skills-empty" id="skills-empty" hidden>
+        <h2>No skills matched that search.</h2>
+        <p>Try a broader word, or clear the filters to see the whole catalog.</p>
+        <button class="btn btn-primary btn-sm" id="skills-reset" type="button">Show all skills</button>
+      </div>
+
+      <div class="skills-more">
+        <button class="btn btn-ghost" id="skills-more" type="button" hidden>Load more skills</button>
+      </div>
+    </section>
+
+    <footer class="skills-foot">
+      <p>
+        Catalog adapted from
+        <a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">sickn33/agentic-awesome-skills</a>
+        under
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+        Skill text belongs to its original authors.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

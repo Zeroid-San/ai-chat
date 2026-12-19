@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="chrome" data-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212121">
+  <title>Admin console — NovaAI</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=20261211a">
+  <link rel="stylesheet" href="/css/admin.css?v=20261211a">
+  <script type="module" src="/js/motion.js?v=20261211a"></script>
+  <script type="module" src="/js/admin.js?v=20261211a"></script>
+</head>
+<body class="admin-page">
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="curtain-panel left"></span>
+    <span class="curtain-panel right"></span>
+  </div>
+  <div class="admin-shell">
+    <!-- ------------------------------ Sidebar ------------------------------ -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-brand">
+        <a class="brand-lockup" href="/">
+          <img src="/assets/logo.svg" alt="" width="32" height="32">
+          <span>
+            <span class="brand-name" data-site-name>NovaAI</span>
+            <span class="brand-sub">Admin console</span>
+          </span>
+        </a>
+        <button class="icon-btn sm plain admin-close" id="admin-close" type="button" aria-label="Close menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="active" data-panel="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-panel="analytics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 3-4 4 3 5-7"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button type="button" data-panel="provider">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9 3 3-2 2 2 2-3 3-2-2-2 2"/></svg>
+          <span>Providers &amp; APIs</span>
+        </button>
+        <button type="button" data-panel="import">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Import API data</span>
+        </button>
+        <button type="button" data-panel="model">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+          <span>Model &amp; prompt</span>
+        </button>
+        <button type="button" data-panel="appearance">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/></svg>
+          <span>Appearance</span>
+        </button>
+        <button type="button" data-panel="reports">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+          <span>Reports</span>
+          <span class="nav-count" id="reports-count">0</span>
+        </button>
+        <button type="button" data-panel="storage">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+          <span>Storage</span>
+        </button>
+      </nav>
+
+      <div class="admin-side-foot">
+        <div class="admin-user">
+          <span class="avatar sm" id="admin-avatar">?</span>
+          <div class="grow">
+            <strong id="admin-name">Admin</strong>
+            <span class="tiny muted" id="admin-email"></span>
+          </div>
+        </div>
+        <a class="side-action" href="/chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Back to chat
+        </a>
+      </div>
+    </aside>
+
+    <div class="admin-backdrop" id="admin-backdrop" hidden></div>
+
+    <!-- -------------------------------- Main -------------------------------- -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button class="icon-btn sm plain admin-menu" id="admin-menu" type="button" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="admin-title-wrap">
+          <h1 id="panel-title">Overview</h1>
+          <p id="panel-sub">Everything happening across NovaAI.</p>
+        </div>
+        <div class="admin-top-actions">
+          <span class="badge badge-admin">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3z"/></svg>
+            Admin
+          </span>
+          <a class="btn btn-ghost btn-sm" href="/chat">Open chat</a>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- ---------------------------- OVERVIEW ---------------------------- -->
+        <section class="admin-panel active" id="panel-overview">
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#22e6ff">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.4-8.4h.6A8.4 8.4 0 0 1 21 11.5z"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Chat connections</span>
+                <strong id="stat-chat-connections">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#a78bfa">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Photo connections</span>
+                <strong id="stat-image-connections">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#34d399">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9 3 3-2 2 2 2-3 3-2-2-2 2"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Active provider</span>
+                <strong id="stat-provider">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#ff7a9c">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Open reports</span>
+                <strong id="stat-reports">—</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="card card-pad connection-card">
+              <div class="setting-head between">
+                <div>
+                  <h3>AI connection</h3>
+                  <p class="small muted">The provider powering every conversation.</p>
+                </div>
+                <span class="conn-status" id="conn-status">Checking…</span>
+              </div>
+              <div class="conn-body">
+                <div class="conn-row">
+                  <span class="label">Provider</span>
+                  <strong id="ov-provider">—</strong>
+                </div>
+                <div class="conn-row">
+                  <span class="label">Model</span>
+                  <strong class="mono small" id="ov-model">—</strong>
+                </div>
+                <div class="conn-row">
+                  <span class="label">API key</span>
+                  <strong id="ov-key">—</strong>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm btn-block" type="button" data-go="provider" style="margin-top:16px">
+                Manage connection
+              </button>
+            </article>
+
+            <article class="card card-pad">
+              <div class="setting-head between">
+                <div>
+                  <h3>Quick actions</h3>
+                  <p class="small muted">Jump straight to the tools you use most.</p>
+                </div>
+              </div>
+              <div class="row gap-8" style="flex-wrap:wrap">
+                <button class="btn btn-ghost btn-sm" type="button" data-go="provider">Providers &amp; APIs</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-go="import">Import API data</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-go="analytics">Analytics</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-go="reports">Reports</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-go="storage">Storage</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------------------------- ANALYTICS ---------------------------- -->
+        <section class="admin-panel" id="panel-analytics">
+          <div class="analytics-bar">
+            <div class="analytics-ranges" role="group" aria-label="Analytics time range">
+              <button type="button" class="active" data-range="24h">24 hours</button>
+              <button type="button" data-range="7d">7 days</button>
+              <button type="button" data-range="30d">30 days</button>
+            </div>
+            <div class="row gap-8">
+              <span class="tiny muted" id="analytics-updated">Live traffic</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="analytics-refresh">Refresh</button>
+            </div>
+          </div>
+
+          <div class="stat-grid analytics-stats">
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#22e6ff">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 3-4 4 3 5-7"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Requests</span>
+                <strong id="stat-an-requests">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#a78bfa">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Page views</span>
+                <strong id="stat-an-views">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#34d399">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17 14.4A6 6 0 0 1 21 20"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Known visitors</span>
+                <strong id="stat-an-users">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#ff7a9c">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5M12 18v.5"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Error rate</span>
+                <strong id="stat-an-errors">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon" style="--tint:#ffd35c">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <span class="stat-label">Avg response</span>
+                <strong id="stat-an-latency">—</strong>
+              </div>
+            </article>
+          </div>
+
+          <article class="card card-pad chart-card">
+            <div class="setting-head between">
+              <div>
+                <h3>API usage &amp; traffic</h3>
+                <p class="small muted" id="chart-sub">Requests per hour · last 24 hours.</p>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span><i class="legend-dot api"></i>API</span>
+                <span><i class="legend-dot page"></i>Pages</span>
+                <span><i class="legend-dot error"></i>Errors</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="traffic-chart">
+              <div class="skeleton" style="height:220px"></div>
+            </div>
+          </article>
+
+          <div class="overview-grid">
+            <article class="card card-pad">
+              <div class="setting-head between">
+                <div>
+                  <h3>Top endpoints</h3>
+                  <p class="small muted">Most called API routes.</p>
+                </div>
+              </div>
+              <div class="bar-list" id="top-endpoints">
+                <div class="skeleton" style="height:40px"></div>
+              </div>
+            </article>
+
+            <article class="card card-pad">
+              <div class="setting-head between">
+                <div>
+                  <h3>Response health</h3>
+                  <p class="small muted">Status codes in this window.</p>
+                </div>
+              </div>
+              <div class="bar-list" id="status-breakdown">
+                <div class="skeleton" style="height:40px"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="card card-pad">
+              <div class="setting-head between">
+                <div>
+                  <h3>Top pages</h3>
+                  <p class="small muted">Where visitors land.</p>
+                </div>
+              </div>
+              <div class="bar-list" id="top-pages">
+                <div class="skeleton" style="height:40px"></div>
+              </div>
+            </article>
+
+            <article class="card card-pad">
+              <div class="setting-head between">
+                <div>
+                  <h3>Site activity</h3>
+                  <p class="small muted">New content in this window.</p>
+                </div>
+              </div>
+              <div class="mini-stats" id="activity-stats">
+                <div class="skeleton" style="height:40px"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card card-pad">
+            <div class="setting-head between">
+              <div>
+                <h3>Recent requests</h3>
+                <p class="small muted">Newest traffic first. Events are kept for 30 days.</p>
+              </div>
+            </div>
+            <div class="table-wrap" id="recent-requests">
+              <div class="skeleton" style="height:40px"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ---------------------------- PROVIDER ---------------------------- -->
+        <section class="admin-panel" id="panel-provider">
+          <div class="provider-tabs" role="tablist" aria-label="Provider type">
+            <button type="button" class="active" data-provider-kind="text" role="tab" aria-selected="true">
+              Chat models
+            </button>
+            <button type="button" data-provider-kind="image" role="tab" aria-selected="false">
+              Photo models
+            </button>
+          </div>
+
+          <article class="card card-pad">
+            <div class="setting-head between">
+              <div>
+                <h3 id="provider-list-title">Chat model connections</h3>
+                <p class="small muted" id="provider-list-sub">Add as many APIs as you like, then choose the one chat should use.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" id="new-provider">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Add connection
+              </button>
+            </div>
+            <div class="connection-list" id="provider-cards">
+              <div class="skeleton" style="height:72px;margin-bottom:10px"></div>
+              <div class="skeleton" style="height:72px"></div>
+            </div>
+          </article>
+
+          <article class="card card-pad" id="provider-form-card" hidden>
+            <div class="setting-head">
+              <div>
+                <h3 id="provider-form-title">Add connection</h3>
+                <p class="small muted">Each connection keeps its own key, endpoint, and model list.</p>
+              </div>
+            </div>
+
+            <form id="provider-form" autocomplete="off">
+              <input type="hidden" id="provider-id">
+              <input type="hidden" id="provider-kind">
+
+              <div class="form-grid">
+                <div class="field" id="provider-catalog-field">
+                  <label for="provider-catalog">Provider</label>
+                  <select class="select" id="provider-catalog"></select>
+                  <span class="hint">Pick any provider, or Custom for your own gateway.</span>
+                </div>
+                <div class="field">
+                  <label for="provider-label-input">Connection name</label>
+                  <input class="input" id="provider-label-input" maxlength="80" placeholder="My OpenAI key">
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field" id="provider-api-field" hidden>
+                  <label for="provider-api">API type</label>
+                  <select class="select" id="provider-api">
+                    <option value="images">OpenAI-compatible images</option>
+                    <option value="pollinations">Pollinations (no key)</option>
+                  </select>
+                  <span class="hint">Most photo APIs accept the OpenAI images format.</span>
+                </div>
+                <div class="field">
+                  <label for="provider-base-url">Base URL</label>
+                  <input class="input mono" id="provider-base-url" spellcheck="false" placeholder="https://api.openai.com/v1">
+                  <span class="hint" id="provider-base-hint">Filled from the provider, but you can edit it.</span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <label for="provider-api-key">API key</label>
+                <div class="password-wrap">
+                  <input class="input mono" id="provider-api-key" type="password" placeholder="Paste the key for this connection" autocomplete="off" spellcheck="false">
+                  <button class="password-toggle" type="button" id="toggle-provider-key" aria-label="Show API key">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="hint" id="provider-key-hint">Stored encrypted on the server. Leave blank when editing to keep the saved key.</span>
+                <label class="check-row" id="provider-clear-wrap" hidden><input type="checkbox" id="provider-clear-key"> Remove the saved key</label>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <label for="provider-models">Models</label>
+                <textarea class="textarea mono" id="provider-models" rows="3" spellcheck="false" placeholder="One model id per line"></textarea>
+                <span class="hint">One model id per line. Every model here can be chosen as the default.</span>
+              </div>
+
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field">
+                  <label for="provider-default-model">Default model</label>
+                  <select class="select mono" id="provider-default-model"></select>
+                </div>
+                <div class="field">
+                  <span class="label">Options</span>
+                  <label class="check-row"><input type="checkbox" id="provider-enabled" checked> Enabled</label>
+                  <label class="check-row"><input type="checkbox" id="provider-make-active"> Make this the active connection</label>
+                </div>
+              </div>
+
+              <div class="row gap-12 wrap" style="margin-top:20px">
+                <button class="btn btn-primary" type="submit" id="provider-save">Save connection</button>
+                <button class="btn btn-ghost" type="button" id="provider-cancel">Cancel</button>
+                <span class="small" id="provider-form-status"></span>
+              </div>
+            </form>
+          </article>
+
+          <article class="card card-pad">
+            <div class="setting-head">
+              <div>
+                <h3>How connections work</h3>
+                <p class="small muted">A connection is one API key plus the models it can reach.</p>
+              </div>
+            </div>
+            <ul class="provider-notes">
+              <li><strong>Chat models</strong> power conversations. The active one is used for every new message.</li>
+              <li><strong>Photo models</strong> power the Photos page. Without one, the keyless Pollinations fallback is used.</li>
+              <li><strong>Multiple models</strong> per connection are allowed. The default is shown to users and sent to the API.</li>
+              <li>Keys are encrypted with the server's settings key and never sent back to the browser.</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- ------------------------------ IMPORT ---------------------------- -->
+        <section class="admin-panel" id="panel-import">
+          <article class="card card-pad">
+            <div class="setting-head between">
+              <div>
+                <h3>Import API data</h3>
+                <p class="small muted">Drop exported credentials or usage data. Keys stay masked in the preview, and only the connections you tick are saved.</p>
+              </div>
+              <span class="badge badge-accent">Admin only</span>
+            </div>
+
+            <div class="import-drop" id="import-drop" tabindex="0" role="button" aria-label="Choose files to import">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <strong>Drop files here or click to browse</strong>
+              <span class="small muted">JSON, JSONL, NDJSON, CSV, TSV, .env, plain text, passphrase-sealed OmniRoute transfer JSON, or OmniRoute .tar.gz · up to 5 MB, or 32 MB for archives</span>
+              <input type="file" id="import-files" multiple accept=".json,.jsonl,.ndjson,.csv,.tsv,.env,.txt,.tar.gz,.tgz,.gz,text/plain,application/json,application/gzip,application/x-gzip" hidden>
+            </div>
+
+            <label class="field" style="margin-top:14px">
+              <span class="label">OmniRoute storage key or transfer passphrase (optional)</span>
+              <input class="input" type="password" id="import-storage-key" autocomplete="off" spellcheck="false" placeholder="STORAGE_ENCRYPTION_KEY or the passphrase used to export the transfer file">
+              <span class="small muted">Needed when a .tar.gz has encrypted keys or when you upload a passphrase-sealed OmniRoute transfer file. It is used for this import and never saved.</span>
+            </label>
+
+            <div class="import-file-list" id="import-file-list"></div>
+
+            <div class="row gap-12 wrap" style="margin-top:18px">
+              <button class="btn btn-primary" type="button" id="import-analyze" disabled>Analyze files</button>
+              <button class="btn btn-ghost" type="button" id="import-clear" disabled>Clear</button>
+              <span class="small" id="import-status"></span>
+            </div>
+          </article>
+
+          <article class="card" id="import-report-card" hidden>
+            <div class="card-toolbar">
+              <div>
+                <h3>Review import</h3>
+                <p class="small muted" id="import-report-sub">Nothing is saved until you confirm.</p>
+              </div>
+              <div class="toolbar-right">
+                <label class="import-activate">
+                  <span class="label">Activate after import</span>
+                  <select class="select" id="import-activate">
+                    <option value="">Keep current active connection</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="import-report" id="import-report"></div>
+            <div class="import-confirm">
+              <div class="small muted" id="import-confirm-summary">No connections selected.</div>
+              <button class="btn btn-primary" type="button" id="import-confirm" disabled>Import selected</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ------------------------------ MODEL ----------------------------- -->
+        <section class="admin-panel" id="panel-model">
+          <article class="card card-pad">
+            <div class="setting-head">
+              <div>
+                <h3>Generation</h3>
+                <p class="small muted">How the active chat model responds. The model itself is set in Providers &amp; APIs.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="max-tokens">Max output tokens</label>
+                <input class="input" id="max-tokens" type="number" min="128" max="32000" step="64">
+                <span class="hint">Between 128 and 32,000.</span>
+              </div>
+              <div class="field">
+                <span class="label">Active chat connection</span>
+                <div class="active-conn-pill" id="active-conn-pill">Not configured</div>
+                <span class="hint">Change it in Providers &amp; APIs.</span>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:18px">
+              <label for="temperature">Temperature — <span id="temperature-value">0.7</span></label>
+              <input class="range" id="temperature" type="range" min="0" max="2" step="0.1">
+              <div class="range-labels"><span>Precise</span><span>Balanced</span><span>Creative</span></div>
+            </div>
+          </article>
+
+          <article class="card card-pad">
+            <div class="setting-head">
+              <div>
+                <h3>System prompt</h3>
+                <p class="small muted">Instructions prepended to every conversation. Keep it short and specific.</p>
+              </div>
+            </div>
+            <div class="field">
+              <textarea class="textarea" id="system-prompt" rows="7" spellcheck="true"></textarea>
+              <span class="hint"><span id="prompt-count">0</span> / 12,000 characters</span>
+            </div>
+            <div class="row gap-12" style="margin-top:18px">
+              <button class="btn btn-primary" type="button" id="save-model">Save model settings</button>
+              <span class="small muted">Changes apply to the next message.</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ---------------------------- APPEARANCE --------------------------- -->
+        <section class="admin-panel" id="panel-appearance">
+          <article class="card card-pad">
+            <div class="setting-head">
+              <div>
+                <h3>Site identity</h3>
+                <p class="small muted">The name shown across every page.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="site-name">Site name</label>
+                <input class="input" id="site-name" maxlength="60" placeholder="NovaAI">
+              </div>
+              <div class="field">
+                <label for="default-theme">Default theme</label>
+                <select class="select" id="default-theme">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                  <option value="system">System</option>
+                </select>
+                <span class="hint">Used before a visitor picks their own.</span>
+              </div>
+            </div>
+
+            <div class="row gap-12" style="margin-top:20px">
+              <button class="btn btn-primary" type="button" id="save-appearance">Save appearance</button>
+              <span class="small muted">The logo and footer credit are fixed in the source.</span>
+            </div>
+          </article>
+
+          <article class="card card-pad">
+            <div class="setting-head">
+              <div>
+                <h3>Brand</h3>
+                <p class="small muted">NovaAI uses a custom star-orbit mark with a cyan-to-violet gradient.</p>
+              </div>
+            </div>
+            <div class="brand-preview">
+              <img src="/assets/logo.svg" alt="NovaAI logo" width="64" height="64">
+              <div>
+                <strong data-site-name>NovaAI</strong>
+                <span class="small muted">Intelligence, refined</span>
+              </div>
+              <span class="badge badge-accent">SVG · scalable</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ------------------------------ REPORTS ----------------------------- -->
+        <section class="admin-panel" id="panel-reports">
+          <article class="card">
+            <div class="card-toolbar">
+              <div>
+                <h3>Bug &amp; AI reports</h3>
+                <p class="small muted">Sent from the chat header. Includes the reporter's name, email, page, date, and time.</p>
+              </div>
+              <div class="toolbar-right">
+                <div class="search-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+                  <input id="report-search" type="search" placeholder="Search name, email, or report">
+                </div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="reports-table">
+                <thead>
+                  <tr>
+                    <th>Reporter</th>
+                    <th>Type</th>
+                    <th>Report</th>
+                    <th>Page</th>
+                    <th>When</th>
+                    <th>Status</th>
+                    <th class="right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-tbody">
+                  <tr><td colspan="7"><div class="skeleton" style="height:36px"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ------------------------------ STORAGE ----------------------------- -->
+        <section class="admin-panel" id="panel-storage">
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div>
+                <span class="stat-label">Chats kept</span>
+                <strong id="storage-chats">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <span class="stat-label">Messages</span>
+                <strong id="storage-messages">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <span class="stat-label">Photos</span>
+                <strong id="storage-photos">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <span class="stat-label">Reports</span>
+                <strong id="storage-reports">—</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <span class="stat-label">Text stored</span>
+                <strong id="storage-bytes">—</strong>
+              </div>
+            </article>
+          </div>
+
+          <article class="card card-pad">
+            <div class="setting-head between">
+              <div>
+                <h3>Automatic retention</h3>
+                <p class="small muted">The free tier has a small database, so old data is trimmed automatically.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" id="prune-storage">Clean up now</button>
+            </div>
+            <ul class="provider-notes">
+              <li>Each account keeps its <strong>newest 40 conversations</strong>. Older ones are removed with their messages.</li>
+              <li>Each conversation keeps its <strong>latest 200 messages</strong>.</li>
+              <li>Each account keeps its <strong>newest 30 photos</strong>.</li>
+              <li>Resolved reports older than <strong>90 days</strong> are cleared.</li>
+              <li>Retention runs after every chat and photo creation, and from the button above.</li>
+            </ul>
+            <p class="hint" id="storage-status"></p>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="admin-credit">
+    <span>Built by</span>
+    <strong>NovaAI</strong>
+  </footer>
+
+  <div class="toast-root"></div>
+</body>
+</html>
+

@@ -1,0 +1,253 @@
+/* ============================================================
+   NovaAI — Photo studio
+   ============================================================ */
+
+.photos-page {
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 520px at 50% -260px, var(--accent-soft), transparent 70%),
+    var(--bg);
+}
+
+.photos-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(16px);
+}
+.photos-topbar-inner {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.photos-topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.photos-main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 42px 0 72px;
+}
+
+/* ------------------------------- Hero ------------------------------- */
+
+.photos-hero { max-width: 780px; }
+.photos-hero h1 {
+  margin: 18px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.photos-hero .lede {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* ----------------------------- Composer ----------------------------- */
+
+.photo-composer {
+  margin-top: 28px;
+  padding: 20px;
+}
+.photo-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.photo-prompt {
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 15px;
+  resize: vertical;
+  line-height: 1.55;
+  font-size: .96rem;
+}
+
+.photo-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+.photo-suggestions .chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease);
+}
+.photo-suggestions .chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.photo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.photo-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.photo-chars {
+  color: var(--muted-2);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.photo-aspects {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.photo-aspects button {
+  min-width: 82px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.photo-aspects button:hover { color: var(--text); }
+.photo-aspects button.active {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.photo-status {
+  margin: 12px 0 0;
+  min-height: 1.3em;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.photo-status.busy { color: var(--accent-2); }
+.photo-status.error { color: var(--danger); }
+.photo-status.success { color: var(--success, #2fbf71); }
+
+.photo-composer.is-busy .photo-prompt,
+.photo-composer.is-busy .photo-suggestions,
+.photo-composer.is-busy .photo-aspects { opacity: .55; pointer-events: none; }
+
+/* ------------------------------ Library ----------------------------- */
+
+.photos-library { margin-top: 44px; }
+.photos-library-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.photos-library-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  letter-spacing: -.01em;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 14px;
+}
+
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  transition: border-color .16s var(--ease), transform .16s var(--ease);
+}
+.photo-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.photo-frame {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.photo-frame.tall { aspect-ratio: 3 / 4; }
+.photo-frame.wide { aspect-ratio: 4 / 3; }
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s var(--ease);
+}
+.photo-card:hover .photo-frame img { transform: scale(1.03); }
+
+.photo-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.photo-prompt {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.photo-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.photo-actions .btn { flex: 1; justify-content: center; white-space: nowrap; }
+.photo-actions .btn.danger { color: var(--danger); }
+.photo-actions .btn.danger:hover { border-color: var(--danger); background: rgba(255, 90, 90, .1); }
+
+.photos-empty {
+  padding: 58px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.photos-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+.photos-empty h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+.photos-empty p { margin: 0; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .photos-topbar-inner,
+  .photos-main { width: min(100% - 28px, 1180px); }
+  .photos-topbar-actions .btn:first-child { display: none; }
+  .photos-main { padding-top: 30px; }
+  .photo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .photo-actions .btn { font-size: .72rem; padding: 6px 8px; }
+}

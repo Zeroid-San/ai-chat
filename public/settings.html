@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="chrome" data-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212121">
+  <title>Settings — NovaAI</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=20261211a">
+  <link rel="stylesheet" href="/css/settings.css?v=20261207f">
+  <script type="module" src="/js/motion.js?v=20261211a"></script>
+  <script type="module" src="/js/settings.js?v=20261211a"></script>
+</head>
+<body class="settings-page">
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="curtain-panel left"></span>
+    <span class="curtain-panel right"></span>
+  </div>
+  <header class="settings-topbar">
+    <div class="settings-topbar-inner">
+      <a class="brand-lockup" href="/chat">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand-name" data-site-name>NovaAI</span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Back to chat
+      </a>
+    </div>
+  </header>
+
+  <main class="settings-main">
+    <aside class="settings-nav">
+      <div class="settings-user">
+        <button class="avatar lg avatar-button" id="settings-avatar" type="button" data-tab="profile" aria-label="Change profile picture">?</button>
+        <div class="grow">
+          <strong id="settings-name">Loading…</strong>
+          <span class="small muted" id="settings-email"></span>
+        </div>
+        <a class="icon-btn sm plain settings-edit" href="#profile" data-tab="profile" aria-label="Edit profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.5-1.2L20 7.3a2 2 0 0 0 0-2.8l-1.5-1.5a2 2 0 0 0-2.8 0L4.2 14.5 3 19l1 1z"/></svg>
+        </a>
+      </div>
+      <nav aria-label="Settings sections">
+        <a href="#appearance" class="active" data-tab="appearance">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/></svg>
+          Appearance
+        </a>
+        <a href="#profile" data-tab="profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          Profile
+        </a>
+        <a href="#security" data-tab="security">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Security
+        </a>
+        <a href="#account" data-tab="account">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16v.5"/></svg>
+          Account
+        </a>
+      </nav>
+      <div class="settings-nav-foot">
+        <span class="tiny muted">NovaAI</span>
+      </div>
+    </aside>
+
+    <div class="settings-content">
+      <!-- ---------------------------- Appearance ---------------------------- -->
+      <section class="settings-section active" id="appearance">
+        <div class="section-title">
+          <h1>Appearance</h1>
+          <p>Make NovaAI look the way you like. Changes save automatically and follow you across devices.</p>
+        </div>
+
+        <div class="card card-pad setting-card">
+          <div class="setting-head">
+            <div>
+              <h3>Theme</h3>
+              <p class="small muted">Choose a light or dark workspace, or match your system.</p>
+            </div>
+          </div>
+
+          <div class="theme-options" id="theme-options">
+            <button type="button" class="theme-option" data-theme-choice="light">
+              <span class="theme-preview preview-light">
+                <span class="pv-side"></span>
+                <span class="pv-main"><span class="pv-bar"></span><span class="pv-line"></span><span class="pv-line short"></span></span>
+              </span>
+              <span class="theme-option-label">
+                <span class="radio-dot"></span>
+                Light
+              </span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="dark">
+              <span class="theme-preview preview-dark">
+                <span class="pv-side"></span>
+                <span class="pv-main"><span class="pv-bar"></span><span class="pv-line"></span><span class="pv-line short"></span></span>
+              </span>
+              <span class="theme-option-label">
+                <span class="radio-dot"></span>
+                Dark
+              </span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="system">
+              <span class="theme-preview preview-system">
+                <span class="pv-side"></span>
+                <span class="pv-main"><span class="pv-bar"></span><span class="pv-line"></span><span class="pv-line short"></span></span>
+              </span>
+              <span class="theme-option-label">
+                <span class="radio-dot"></span>
+                System
+              </span>
+            </button>
+          </div>
+          <p class="small muted theme-status" id="theme-status" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card card-pad setting-card">
+          <div class="setting-head">
+            <div>
+              <h3>Accent colour</h3>
+              <p class="small muted">Used for buttons, links and highlights.</p>
+            </div>
+          </div>
+          <div class="accent-options" id="accent-options">
+            <button type="button" class="accent-swatch" data-accent-choice="chrome" style="--swatch:#1a73e8" aria-label="Chrome blue"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="chatgpt" style="--swatch:#10a37f" aria-label="ChatGPT green"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="cyan" style="--swatch:#22e6ff" aria-label="Cyan"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="violet" style="--swatch:#a78bfa" aria-label="Violet"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="emerald" style="--swatch:#34d399" aria-label="Emerald"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="amber" style="--swatch:#fbbf24" aria-label="Amber"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="rose" style="--swatch:#fb7185" aria-label="Rose"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="sky" style="--swatch:#38bdf8" aria-label="Sky"></button>
+            <button type="button" class="accent-swatch" data-accent-choice="orange" style="--swatch:#fb923c" aria-label="Orange"></button>
+          </div>
+        </div>
+
+        <div class="card card-pad setting-card">
+          <div class="setting-head">
+            <div>
+              <h3>Text size</h3>
+              <p class="small muted">Applies to chat messages across the app.</p>
+            </div>
+          </div>
+          <div class="segmented" id="size-options">
+            <button type="button" data-size-choice="sm">Small</button>
+            <button type="button" data-size-choice="md">Default</button>
+            <button type="button" data-size-choice="lg">Large</button>
+          </div>
+        </div>
+
+        <div class="card card-pad setting-card">
+          <div class="setting-head between">
+            <div>
+              <h3>Reduce motion</h3>
+              <p class="small muted">Turn off background animation and transition effects.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="motion-toggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ------------------------------ Profile ----------------------------- -->
+      <section class="settings-section" id="profile">
+        <div class="section-title">
+          <h1>Profile</h1>
+          <p>This is how you appear in the workspace.</p>
+        </div>
+
+        <div class="card card-pad setting-card">
+          <div class="profile-head">
+            <button class="avatar xl avatar-button" id="profile-avatar" type="button" aria-label="Change profile picture">?</button>
+            <div class="grow">
+              <h3 id="profile-display-name">Your name</h3>
+              <span class="small muted">Member account</span>
+              <div class="profile-photo-actions">
+                <button class="btn btn-ghost btn-sm" type="button" id="avatar-upload-btn">Upload photo</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="avatar-library-btn">Library</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="avatar-search-btn">Search the web</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="avatar-tools" id="avatar-tools" hidden>
+            <div class="avatar-panel" id="avatar-library-panel" hidden>
+              <div class="avatar-panel-head">
+                <div>
+                  <h4>Choose a profile picture</h4>
+                  <p class="small muted">Pick one from the library.</p>
+                </div>
+                <button class="icon-btn sm plain" type="button" data-close-avatar-panel aria-label="Close">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="avatar-grid" id="avatar-grid"></div>
+            </div>
+
+            <div class="avatar-panel" id="avatar-search-panel" hidden>
+              <div class="avatar-panel-head">
+                <div>
+                  <h4>Search the web</h4>
+                  <p class="small muted">Search Wikimedia Commons for a free-licensed picture, then pick a result.</p>
+                </div>
+                <button class="icon-btn sm plain" type="button" data-close-avatar-panel aria-label="Close">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="avatar-search-row">
+                <input class="input" id="avatar-search-input" type="search" placeholder="Try “anime”, “cat”, “mountains”…" maxlength="80" autocomplete="off">
+                <button class="btn btn-primary btn-sm" type="button" id="avatar-search-submit">Search</button>
+              </div>
+              <div class="avatar-suggestions" id="avatar-suggestions">
+                <button type="button" class="chip" data-avatar-query="portrait">Portrait</button>
+                <button type="button" class="chip" data-avatar-query="nature">Nature</button>
+                <button type="button" class="chip" data-avatar-query="animals">Animals</button>
+                <button type="button" class="chip" data-avatar-query="anime">Anime</button>
+                <button type="button" class="chip" data-avatar-query="space">Space</button>
+                <button type="button" class="chip" data-avatar-query="abstract">Abstract</button>
+                <button type="button" class="chip" data-avatar-query="flowers">Flowers</button>
+                <button type="button" class="chip" data-avatar-query="city">City</button>
+              </div>
+              <p class="small muted avatar-search-status" id="avatar-search-status"></p>
+              <div class="avatar-grid" id="avatar-results"></div>
+            </div>
+          </div>
+
+          <form id="profile-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="profile-name">Full name</label>
+                <input class="input" id="profile-name" name="name" maxlength="60" required>
+              </div>
+              <div class="field">
+                <label for="profile-email">Email address</label>
+                <input class="input" id="profile-email" type="email" disabled>
+                <span class="hint">Email changes are handled by the site admin.</span>
+              </div>
+            </div>
+
+            <div class="row gap-12" style="margin-top:22px">
+              <button class="btn btn-primary" type="submit" id="profile-save">Save changes</button>
+              <button class="btn btn-ghost" type="button" id="avatar-reset">Use initials</button>
+              <span class="success-text" id="profile-status"></span>
+            </div>
+          </form>
+        </div>
+        <input type="file" id="avatar-file" accept="image/*" hidden>
+      </section>
+
+      <!-- ------------------------------ Security ---------------------------- -->
+      <section class="settings-section" id="security">
+        <div class="section-title">
+          <h1>Security</h1>
+          <p>Keep your account safe with a strong, unique password.</p>
+        </div>
+
+        <form class="card card-pad setting-card" id="password-form">
+          <div class="setting-head">
+            <div>
+              <h3>Change password</h3>
+              <p class="small muted">You will stay signed in on this device.</p>
+            </div>
+          </div>
+
+          <div class="form-grid single">
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input class="input" id="current-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input class="input" id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+              <div class="strength" id="pw-strength" data-level="0"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input class="input" id="confirm-password" type="password" autocomplete="new-password" required>
+            </div>
+          </div>
+
+          <div class="row gap-12" style="margin-top:22px">
+            <button class="btn btn-primary" type="submit">Update password</button>
+            <span class="success-text" id="password-status"></span>
+          </div>
+        </form>
+
+        <div class="card card-pad setting-card">
+          <div class="setting-head">
+            <div>
+              <h3>Active session</h3>
+              <p class="small muted">You are signed in with a secure, httpOnly session cookie.</p>
+            </div>
+            <span class="badge badge-accent"><span class="dot"></span> This device</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------- Account ---------------------------- -->
+      <section class="settings-section" id="account">
+        <div class="section-title">
+          <h1>Account</h1>
+          <p>Manage your NovaAI access.</p>
+        </div>
+
+        <div class="card card-pad setting-card" id="admin-card" hidden>
+          <div class="setting-head between">
+            <div>
+              <h3>Admin console</h3>
+              <p class="small muted">Private console for administrators.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="/admin">Open console</a>
+          </div>
+        </div>
+
+        <div class="card card-pad setting-card danger-card">
+          <div class="setting-head between">
+            <div>
+              <h3>Sign out</h3>
+              <p class="small muted">You can sign back in at any time.</p>
+            </div>
+            <button class="btn btn-danger btn-sm" type="button" id="logout-btn">Log out</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="settings-footer">
+    <span class="tiny muted">Built by <strong>NovaAI</strong></span>
+  </footer>
+
+  <div class="toast-root"></div>
+</body>
+</html>
+

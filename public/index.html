@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="chrome" data-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212121">
+  <meta name="description" content="NovaAI — one calm place to think, create and build with the world's best AI models.">
+  <title>NovaAI — Bring your ideas to life</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=20261211a">
+  <link rel="stylesheet" href="/css/landing.css?v=20261208b">
+  <script type="module" src="/js/motion.js?v=20261211a"></script>
+  <script type="module" src="/js/landing.js?v=20261211a"></script>
+</head>
+<body class="landing-page">
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="curtain-panel left"></span>
+    <span class="curtain-panel right"></span>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="NovaAI home">
+        <img src="/assets/logo.svg" alt="" width="36" height="36">
+        <span>
+          <span class="brand-name" data-site-name>NovaAI</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-btn plain theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <a class="btn btn-ghost btn-sm login-link" href="/login" data-auth="guest">Log in</a>
+        <a class="btn btn-primary btn-sm" href="/signup" data-auth="guest">Get started</a>
+        <a class="btn btn-primary btn-sm" href="/chat" data-auth="user" hidden>Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ------------------------------- HERO ------------------------------- -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title fade-up" style="animation-delay:.05s">
+          Bring your ideas<br>
+          <span class="grad-text">to life.</span>
+        </h1>
+
+        <p class="hero-sub fade-up" style="animation-delay:.2s">
+          A calm, focused space to think with the world's best AI models.
+          Ask anything, build anything — NovaAI handles the rest.
+        </p>
+
+        <form class="composer hero-composer fade-up" id="hero-composer" style="animation-delay:.28s">
+          <label class="sr-only" for="hero-prompt">Ask NovaAI anything</label>
+          <textarea id="hero-prompt" class="composer-input" rows="3"
+            placeholder="Ask anything — write a launch post, debug an API, plan a trip…"></textarea>
+          <div class="composer-bar">
+            <div class="composer-chips">
+              <span class="chip-soft">Think out loud</span>
+            </div>
+            <button class="btn btn-primary composer-send" type="submit" id="hero-send">
+              <span>Start chatting</span>
+              <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="quick-prompts fade-up" style="animation-delay:.36s" id="quick-prompts">
+          <button type="button" data-prompt="Write a product launch announcement for an AI app.">Launch announcement</button>
+          <button type="button" data-prompt="Explain how JavaScript event loops work, with an example.">Explain event loops</button>
+          <button type="button" data-prompt="Plan a 7-day trip to Japan on a budget.">Plan a Japan trip</button>
+          <button type="button" data-prompt="Draft a friendly email to reschedule a meeting.">Reschedule email</button>
+        </div>
+      </div>
+
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+  </main>
+</body>
+</html>
+
